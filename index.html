@@ -228,7 +228,7 @@
                 </div>
                 <div onclick="openArtistFolder('Bad Bunny')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5">
                     <img src="https://picsum.photos/100/100?random=203" class="w-10 h-10 rounded-l object-cover">
-                    <span class="text-white font-bold text-xs truncate">Bad Bunny 6 rings</span>
+                    <span class="text-white font-bold text-xs truncate">Bad Bunny</span>
                 </div>
                 <div onclick="openArtistFolder('Grupo Frontera')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5">
                     <img src="https://picsum.photos/100/100?random=204" class="w-10 h-10 rounded-l object-cover">
@@ -264,20 +264,20 @@
             <div id="searchExploreSection">
                 <div class="text-xs font-bold text-white pt-1 pb-2">Explorar todo</div>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <div onclick="filtrarCategoria('Paulo Londra', document.querySelector('.spotify-chip'))" class="bg-pink-600 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
+                    <div onclick="explorarGenero('Reggaeton')" class="bg-pink-600 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
                         Música
                         <img src="https://picsum.photos/80/80?random=301" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
-                    <div onclick="filtrarCategoria('Bad Bunny', document.querySelector('.spotify-chip'))" class="bg-teal-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
-                        Podcasts
+                    <div onclick="explorarGenero('Cumbia')" class="bg-teal-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
+                        Cumbia y Salsa
                         <img src="https://picsum.photos/80/80?random=302" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
-                    <div onclick="filtrarCategoria('Ozuna', document.querySelector('.spotify-chip'))" class="bg-indigo-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
-                        Audiolibros
+                    <div onclick="explorarGenero('Pop Latino')" class="bg-indigo-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
+                        Pop Latino
                         <img src="https://picsum.photos/80/80?random=303" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
-                    <div onclick="switchTab('home')" class="bg-purple-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
-                        Eventos en vivo
+                    <div onclick="explorarGenero('Rock en Español')" class="bg-purple-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
+                        Rock en Español
                         <img src="https://picsum.photos/80/80?random=304" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
                 </div>
@@ -343,7 +343,7 @@
     <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto">
         <div class="flex items-center justify-between pb-2 flex-shrink-0">
             <button onclick="toggleLyricsModal()" class="text-white text-lg"><i class="fa-solid fa-chevron-down"></i></button>
-            <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider">Plan B Popular</span>
+            <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider">AT Music</span>
             <div class="flex items-center gap-4 text-white text-base">
                 <i class="fa-brands fa-google cursor-pointer" onclick="buscarLetraGoogle()" title="Buscar letra en Google"></i>
                 <i class="fa-solid fa-microphone text-[#1ed760] cursor-pointer" onclick="toggleEditMode()" title="Editar o pegar letra"></i>
@@ -462,214 +462,62 @@
             console.log("Modo offline.");
         }
 
-     const database = [
-            // PAULO LONDRA (50 CANCIONES)
-            { id: 1, title: "Tal Vez", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=1", src: "canciones/tal-vez.mp3" },
-            { id: 2, title: "Adán y Eva", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=2", src: "canciones/adan-y-eva.mp3" },
-            { id: 3, title: "Plan A", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=3", src: "canciones/plan-a.mp3" },
-            { id: 4, title: "Nublado", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=4", src: "canciones/nublado.mp3" },
-            { id: 5, title: "Chance", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=5", src: "canciones/chance.mp3" },
-            { id: 6, title: "Forever Alone", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=6", src: "canciones/forever-alone.mp3" },
-            { id: 7, title: "Cuando Te Besé", artist: "Paulo Londra ft. Becky G", cover: "https://picsum.photos/300/300?random=7", src: "canciones/cuando-te-bese.mp3" },
-            { id: 8, title: "Condenado para el Millón", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=8", src: "canciones/condenado-para-el-millon.mp3" },
-            { id: 9, title: "Nena Maldición", artist: "Paulo Londra ft. Lenny Tavárez", cover: "https://picsum.photos/300/300?random=9", src: "canciones/nena-maldicion.mp3" },
-            { id: 10, title: "Te Amo", artist: "Pistoleros ft. Paulo Londra", cover: "https://picsum.photos/300/300?random=10", src: "canciones/te-amo.mp3" },
-            { id: 11, title: "Dímelo", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=11", src: "canciones/dimelo.mp3" },
-            { id: 12, title: "Luna Llena", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=12", src: "canciones/luna-llena.mp3" },
-            { id: 13, title: "Luces", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=13", src: "canciones/luces.mp3" },
-            { id: 14, title: "Cansado", artist: "Paulo Londra ft. Joaqo", cover: "https://picsum.photos/300/300?random=14", src: "canciones/cansado.mp3" },
-            { id: 15, title: "Por Lo Mío", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=15", src: "canciones/por-lo-mio.mp3" },
-            { id: 16, title: "Bala Perdida", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=16", src: "canciones/bala-perdida.mp3" },
-            { id: 17, title: "Party en el Barrio", artist: "Paulo Londra ft. Duki", cover: "https://picsum.photos/300/300?random=17", src: "canciones/party-en-el-barrio.mp3" },
-            { id: 18, title: "Chica Paranormal", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=18", src: "canciones/chica-paranormal.mp3" },
-            { id: 19, title: "Maldita Abusadora", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=19", src: "canciones/maldita-abusadora.mp3" },
-            { id: 20, title: "Querido Amigo", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=20", src: "canciones/querido-amigo.mp3" },
-            { id: 21, title: "A Escondidas", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=21", src: "canciones/a-escondidas.mp3" },
-            { id: 22, title: "Solo Pienso En Ti", artist: "Paulo Londra ft. De La Ghetto", cover: "https://picsum.photos/300/300?random=22", src: "canciones/solo-pienso-en-ti.mp3" },
-            { id: 23, title: "Romeo y Julieta", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=23", src: "canciones/romeo-y-julieta.mp3" },
-            { id: 24, title: "No Puedo", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=24", src: "canciones/no-puedo.mp3" },
-            { id: 25, title: "Tenso", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=25", src: "canciones/tenso.mp3" },
-            { id: 26, title: "Princesa", artist: "Khea ft. Paulo Londra", cover: "https://picsum.photos/300/300?random=26", src: "canciones/princesa.mp3" },
-            { id: 27, title: "Julieta", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=27", src: "canciones/julieta.mp3" },
-            { id: 28, title: "Noche de Novela", artist: "Paulo Londra ft. Ed Sheeran", cover: "https://picsum.photos/300/300?random=28", src: "canciones/noche-de-novela.mp3" },
-            { id: 29, title: "A Veces", artist: "Paulo Londra ft. Feid", cover: "https://picsum.photos/300/300?random=29", src: "canciones/a-veces.mp3" },
-            { id: 30, title: "Posdata", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=30", src: "canciones/posdata.mp3" },
-            { id: 31, title: "Me Tiene Mal", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=31", src: "canciones/me-tiene-mal.mp3" },
-            { id: 32, title: "Demasiado Loco", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=32", src: "canciones/demasiado-loco.mp3" },
-            { id: 33, title: "Sin Cadenas", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=33", src: "canciones/sin-cadenas.mp3" },
-            { id: 34, title: "Soledad", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=34", src: "canciones/soledad.mp3" },
-            { id: 35, title: "Cámara Lenta", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=35", src: "canciones/camara-lenta.mp3" },
-            { id: 36, title: "Por Eso Vine", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=36", src: "canciones/por-eso-vine.mp3" },
-            { id: 37, title: "Noche complicada", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=37", src: "canciones/noche_complicada.mp3" },
-            { id: 38, title: "a mi me asfixia la ciundad", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=38", src: "canciones/La_ciudad.mp3" },
-            { id: 39, title: "1%", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=39", src: "canciones/1-por-ciento.mp3" },
-            { id: 40, title: "Si Te Vas", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=40", src: "canciones/si-te-vas.mp3" },
-            { id: 41, title: "Necio", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=41", src: "canciones/necio.mp3" },
-            { id: 42, title: "Grasias", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=42", src: "canciones/grasias.mp3" },
-            { id: 43, title: "Recuerdos", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=43", src: "canciones/recuerdos.mp3" },
-            { id: 44, title: "Sigan Hablando de Mí y de Mi Vida", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=44", src: "canciones/sigan-hablando-de-mi-y-de-mi-vida.mp3" },
-            { id: 45, title: "Nanaena", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=45", src: "canciones/nanaena.mp3" },
-            { id: 46, title: "Casa En El Aire", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=46", src: "canciones/Casa-en-el-aire.mp3" },
-            { id: 47, title: "MI VERSIÓN", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=47", src: "canciones/MI-VERSIÓN.mp3" },
-            { id: 48, title: "Por Deporte", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=48", src: "canciones/por-deporte.mp3" },
-            { id: 49, title: "NEXT", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=49", src: "canciones/NEXT.mp3" },
-            { id: 50, title: "So Fresh", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=50", src: "canciones/so-fresh.mp3" },
-            { id: 51, title: "Relax", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=86", src: "canciones/relax.mp3" },
-            { id: 52, title: "Mujer Maravilla", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=181", src: "canciones/mujer-maravilla.mp3" },
-            { id: 53, title: "PVSL", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=184", src: "canciones/pvsl.mp3" },
-            { id: 54, title: "mi version", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=39", src: "canciones/Mi-Version.mp3" },
-            { id: 55, title: "Confiado y Tranquilo", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=39", src: "canciones/confiado-y-tranquilo.mp3" },
-            { id: 56, title: "Itamambuca", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=51", src: "canciones/itamambuca.mp3" },
-            { id: 57, title: "Que Hicimo'", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=51", src: "canciones/que-hicimo.mp3" },
-            { id: 58, title: "GLAMPING", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=51", src: "canciones/GLAMPING.mp3" },
-            { id: 59, title: "Paracaídas", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=52", src: "canciones/paracaidas.mp3" },
-            { id: 60, title: "Recién Soltera", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=53", src: "canciones/recien-soltera.mp3" },
-            { id: 61, title: "Maquinándome", artist: "Paulo Londra", cover: "https://picsum.photos/300/300?random=53", src: "canciones/maquinandome.mp3" },
-
-            // OZUNA (50 CANCIONES)
-            { id: 62, title: "Se Preparó", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=51", src: "canciones/se-preparo.mp3" },
-            { id: 63, title: "El Farsante", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=52", src: "canciones/el-farsante.mp3" },
-            { id: 64, title: "Dile Que Tú Me Quieres", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=53", src: "canciones/dile-que-tu-me-quieres.mp3" },
-            { id: 54, title: "Baila Baila Baila", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=54", src: "canciones/baila-baila-baila.mp3" },
-            { id: 55, title: "Caramelo", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=55", src: "canciones/caramelo.mp3" },
-            { id: 56, title: "Única", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=56", src: "canciones/unica.mp3" },
-            { id: 57, title: "Síguelo Bailando", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=57", src: "canciones/siguelo-bailando.mp3" },
-            { id: 58, title: "Tu Foto", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=58", src: "canciones/tu-foto.mp3" },
-            { id: 59, title: "Vaina Loca", artist: "Ozuna ft. Manuel Turizo", cover: "https://picsum.photos/300/300?random=59", src: "canciones/vaina-loca.mp3" },
-            { id: 60, title: "Criminal", artist: "Natti Natasha ft. Ozuna", cover: "https://picsum.photos/300/300?random=60", src: "canciones/criminal.mp3" },
-            { id: 61, title: "Te Boté", artist: "Nio García ft. Ozuna, Bad Bunny", cover: "https://picsum.photos/300/300?random=61", src: "canciones/te-bote.mp3" },
-            { id: 62, title: "Egoísta", artist: "Ozuna ft. Zion & Lennox", cover: "https://picsum.photos/300/300?random=62", src: "canciones/egoista.mp3" },
-            { id: 63, title: "Comentale", artist: "Ozuna ft. Akon", cover: "https://picsum.photos/300/300?random=63", src: "canciones/comentale.mp3" },
-            { id: 64, title: "Ibiza", artist: "Ozuna ft. Romeo Santos", cover: "https://picsum.photos/300/300?random=64", src: "canciones/ibiza.mp3" },
-            { id: 65, title: "Quiero Repetir", artist: "Ozuna ft. J Balvin", cover: "https://picsum.photos/300/300?random=65", src: "canciones/quiero-repetir.mp3" },
-            { id: 66, title: "Luz Apaga", artist: "Ozuna ft. Lunay, Rauw Alejandro", cover: "https://picsum.photos/300/300?random=66", src: "canciones/luz-apaga.mp3" },
-            { id: 67, title: "Devuélveme", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=67", src: "canciones/devuelveme.mp3" },
-            { id: 68, title: "La Modelo", artist: "Ozuna ft. Cardi B", cover: "https://picsum.photos/300/300?random=68", src: "canciones/la-modelo.mp3" },
-            { id: 69, title: "Sígueme los Pasos", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=69", src: "canciones/sigueme-los-pasos.mp3" },
-            { id: 70, title: "Sobredosis", artist: "Romeo Santos ft. Ozuna", cover: "https://picsum.photos/300/300?random=70", src: "canciones/sobredosis.mp3" },
-            { id: 71, title: "Aura", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=71", src: "canciones/aura.mp3" },
-            { id: 72, title: "Monotonía", artist: "Shakira ft. Ozuna", cover: "https://picsum.photos/300/300?random=72", src: "canciones/monotonia.mp3" },
-            { id: 73, title: "Despeinada", artist: "Ozuna ft. Camilo", cover: "https://picsum.photos/300/300?random=73", src: "canciones/despeinada.mp3" },
-            { id: 74, title: "Lollipop", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=74", src: "canciones/lollipop.mp3" },
-            { id: 75, title: "Señorita", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=75", src: "canciones/senorita.mp3" },
-            { id: 76, title: "El Desorden", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=76", src: "canciones/el-desorden.mp3" },
-            { id: 77, title: "La Ocasión", artist: "De La Ghetto, Arcángel, Ozuna", cover: "https://picsum.photos/300/300?random=77", src: "canciones/la-ocasion.mp3" },
-            { id: 78, title: "Si Tu Marido No Te Quiere", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=78", src: "canciones/si-tu-marido-no-te-quiere.mp3" },
-            { id: 79, title: "No Quiere Enamorarse", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=79", src: "canciones/no-quiere-enamorarse.mp3" },
-            { id: 80, title: "Corazón de Seda", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=80", src: "canciones/corazon-de-seda.mp3" },
-            { id: 81, title: "En La Intimidad", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=81", src: "canciones/en-la-intimidad.mp3" },
-            { id: 82, title: "Mirame", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=82", src: "canciones/mirame.mp3" },
-            { id: 83, title: "Cumpleaños", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=83", src: "canciones/cumpleanos.mp3" },
-            { id: 84, title: "Pasado y Presente", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=84", src: "canciones/pasado-y-presente.mp3" },
-            { id: 85, title: "Te Vas", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=85", src: "canciones/te-vas.mp3" },
-            { id: 86, title: "Unica", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=86", src: "canciones/unica.mp3" },
-            { id: 87, title: "Una Flor", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=87", src: "canciones/una-flor.mp3" },
-            { id: 88, title: "Besos En La Guerra", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=88", src: "canciones/besos-en-la-guerra.mp3" },
-            { id: 89, title: "Fuego", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=89", src: "canciones/fuego.mp3" },
-            { id: 90, title: "Del Mar", artist: "Ozuna ft. Doja Cat, Sia", cover: "https://picsum.photos/300/300?random=90", src: "canciones/del-mar.mp3" },
-            { id: 91, title: "Gazu", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=91", src: "canciones/gazu.mp3" },
-            { id: 92, title: "100 Preguntas", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=92", src: "canciones/100-preguntas.mp3" },
-            { id: 93, title: "Temporal", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=93", src: "canciones/temporal.mp3" },
-            { id: 94, title: "Hasta Que Salga El Sol", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=94", src: "canciones/hasta-que-salga-el-sol.mp3" },
-            { id: 95, title: "Fantasía", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=95", src: "canciones/fantasia.mp3" },
-            { id: 96, title: "NIBIRU", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=96", src: "canciones/nibiru.mp3" },
-            { id: 97, title: "Amor Genuino", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=97", src: "canciones/amor-genuino.mp3" },
-            { id: 98, title: "Cama Vacía", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=98", src: "canciones/cama-vacia.mp3" },
-            { id: 99, title: "Bailando", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=99", src: "canciones/bailando.mp3" },
-            { id: 100, title: "Mar de Emociones", artist: "Ozuna", cover: "https://picsum.photos/300/300?random=100", src: "canciones/mar-de-emociones.mp3" },
-
-            // BAD BUNNY (ID 101 a 150)
-            { id: 101, title: "Monaco", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=101", src: "canciones/monaco.mp3" },
-            { id: 102, title: "Tití Me Preguntó", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=102", src: "canciones/titi-me-pregunto.mp3" },
-            { id: 103, title: "Me Porto Bonito", artist: "Bad Bunny ft. Chencho Corleone", cover: "https://picsum.photos/300/300?random=103", src: "canciones/me-porto-bonito.mp3" },
-            { id: 104, title: "Ojitos Lindos", artist: "Bad Bunny ft. Bomba Estéreo", cover: "https://picsum.photos/300/300?random=104", src: "canciones/ojitos-lindos.mp3" },
-            { id: 105, title: "Moscow Mule", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=105", src: "canciones/moscow-mule.mp3" },
-            { id: 106, title: "Neverita", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=106", src: "canciones/neverita.mp3" },
-            { id: 107, title: "Efecto", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=107", src: "canciones/efecto.mp3" },
-            { id: 108, title: "Un Preview", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=108", src: "canciones/un-preview.mp3" },
-            { id: 109, title: "Perro Negro", artist: "Bad Bunny ft. Feid", cover: "https://picsum.photos/300/300?random=109", src: "canciones/perro-negro.mp3" },
-            { id: 110, title: "Fina", artist: "Bad Bunny ft. Young Miko", cover: "https://picsum.photos/300/300?random=110", src: "canciones/fina.mp3" },
-            { id: 111, title: "Dákiti", artist: "Bad Bunny ft. Jhay Cortez", cover: "https://picsum.photos/300/300?random=111", src: "canciones/dakiti.mp3" },
-            { id: 112, title: "Safaera", artist: "Bad Bunny ft. Jowell & Randy, Ñengo Flow", cover: "https://picsum.photos/300/300?random=112", src: "canciones/safaera.mp3" },
-            { id: 113, title: "Yo Perreo Sola", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=113", src: "canciones/yo-perreo-sola.mp3" },
-            { id: 114, title: "La Canción", artist: "J Balvin ft. Bad Bunny", cover: "https://picsum.photos/300/300?random=114", src: "canciones/la-cancion.mp3" },
-            { id: 115, title: "Callaíta", artist: "Bad Bunny ft. Tainy", cover: "https://picsum.photos/300/300?random=115", src: "canciones/callaita.mp3" },
-            { id: 116, title: "Booker T", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=116", src: "canciones/booker-t.mp3" },
-            { id: 117, title: "La Santa", artist: "Bad Bunny ft. Daddy Yankee", cover: "https://picsum.photos/300/300?random=117", src: "canciones/la-santa.mp3" },
-            { id: 118, title: "Vete", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=118", src: "canciones/vete.mp3" },
-            { id: 119, title: "Soy Peor", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=119", src: "canciones/soy-peor.mp3" },
-            { id: 120, title: "Amorfoda", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=120", src: "canciones/amorfoda.mp3" },
-            { id: 121, title: "I Like It", artist: "Cardi B ft. Bad Bunny, J Balvin", cover: "https://picsum.photos/300/300?random=121", src: "canciones/i-like-it.mp3" },
-            { id: 122, title: "Mia", artist: "Bad Bunny ft. Drake", cover: "https://picsum.photos/300/300?random=122", src: "canciones/mia.mp3" },
-            { id: 123, title: "La Corriente", artist: "Bad Bunny ft. Tony Dize", cover: "https://picsum.photos/300/300?random=123", src: "canciones/la-corriente.mp3" },
-            { id: 124, title: "Party", artist: "Bad Bunny ft. Rauw Alejandro", cover: "https://picsum.photos/300/300?random=124", src: "canciones/party.mp3" },
-            { id: 125, title: "Tarot", artist: "Bad Bunny ft. Jhayco", cover: "https://picsum.photos/300/300?random=125", src: "canciones/tarot.mp3" },
-            { id: 126, title: "Andrea", artist: "Bad Bunny ft. Buscabulla", cover: "https://picsum.photos/300/300?random=126", src: "canciones/andrea.mp3" },
-            { id: 127, title: "Agua", artist: "Tainy ft. J Balvin, Bad Bunny", cover: "https://picsum.photos/300/300?random=127", src: "canciones/agua.mp3" },
-            { id: 128, title: "WHERE SHE GOES", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=128", src: "canciones/where-she-goes.mp3" },
-            { id: 129, title: "Nadie Sabe", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=129", src: "canciones/nadie-sabe.mp3" },
-            { id: 130, title: "Bichagota", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=130", src: "canciones/bichagota.mp3" },
-            { id: 131, title: "Seda", artist: "Bad Bunny ft. Bryant Myers", cover: "https://picsum.photos/300/300?random=131", src: "canciones/seda.mp3" },
-            { id: 132, title: "Hibiki", artist: "Bad Bunny ft. Mora", cover: "https://picsum.photos/300/300?random=132", src: "canciones/hibiki.mp3" },
-            { id: 133, title: "MR. OCTOBER", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=133", src: "canciones/mr-october.mp3" },
-            { id: 134, title: "Gracias Por Nada", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=134", src: "canciones/gracias-por-nada.mp3" },
-            { id: 135, title: "La Difícil", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=135", src: "canciones/la-dificil.mp3" },
-            { id: 136, title: "Hablamos Mañana", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=136", src: "canciones/hablamos-manana.mp3" },
-            { id: 137, title: "25/08", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=137", src: "canciones/25-08.mp3" },
-            { id: 138, title: "Ignorantes", artist: "Bad Bunny ft. Sech", cover: "https://picsum.photos/300/300?random=138", src: "canciones/ignorantes.mp3" },
-            { id: 139, title: "Otra Noche en Miami", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=139", src: "canciones/otra-noche-en-miami.mp3" },
-            { id: 140, title: "Estamos Bien", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=140", src: "canciones/estamos-bien.mp3" },
-            { id: 141, title: "Si Estuviésemos Juntos", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=141", src: "canciones/si-estuvisemos-juntos.mp3" },
-            { id: 142, title: "Como Un Bebe", artist: "Benny Blanco, Tainy, J Balvin, Bad Bunny", cover: "https://picsum.photos/300/300?random=142", src: "canciones/como-un-bebe.mp3" },
-            { id: 143, title: "La Romana", artist: "Bad Bunny ft. El Alfa", cover: "https://picsum.photos/300/300?random=143", src: "canciones/la-romana.mp3" },
-            { id: 144, title: "2 1 AM", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=144", src: "canciones/2-1-am.mp3" },
-            { id: 145, title: "Caro", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=145", src: "canciones/caro.mp3" },
-            { id: 146, title: "RLNDT", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=146", src: "canciones/rlndt.mp3" },
-            { id: 147, title: "Solo de Mí", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=147", src: "canciones/solo-de-mi.mp3" },
-            { id: 148, title: "Chambea", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=148", src: "canciones/chambea.mp3" },
-            { id: 149, title: "Diles", artist: "Bad Bunny ft. Ozuna, Farruko, Arcangel", cover: "https://picsum.photos/300/300?random=149", src: "canciones/diles.mp3" },
-            { id: 150, title: "Tú No Metes Cabra", artist: "Bad Bunny", cover: "https://picsum.photos/300/300?random=150", src: "canciones/tu-no-metes-cabra.mp3" },
-
-            // GRUPO FRONTERA (30 canciones)
-            { id: 151, title: "Un X100to", artist: "Grupo Frontera ft. Bad Bunny", cover: "https://picsum.photos/300/300?random=151", src: "canciones/un-x100to.mp3" },
-            { id: 152, title: "No Se Va", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=152", src: "canciones/no-se-va.mp3" },
-            { id: 153, title: "Tulum", artist: "Peso Pluma ft. Grupo Frontera", cover: "https://picsum.photos/300/300?random=153", src: "canciones/tulum.mp3" },
-            { id: 154, title: "Frágil", artist: "Yahritza Y Su Esencia ft. Grupo Frontera", cover: "https://picsum.photos/300/300?random=154", src: "canciones/fragil.mp3" },
-            { id: 155, title: "Que Vuelvas", artist: "Grupo Frontera ft. Carin Leon", cover: "https://picsum.photos/300/300?random=155", src: "canciones/que-vuelvas.mp3" },
-            { id: 156, title: "Di Que Sí", artist: "Grupo Frontera ft. Grupo Marca Registrada", cover: "https://picsum.photos/300/300?random=156", src: "canciones/di-que-si.mp3" },
-            { id: 157, title: "El Amor de Su Vida", artist: "Grupo Frontera ft. Grupo Firme", cover: "https://picsum.photos/300/300?random=157", src: "canciones/el-amor-de-su-vida.mp3" },
-            { id: 158, title: "Bebé Dame", artist: "Fuerza Regida ft. Grupo Frontera", cover: "https://picsum.photos/300/300?random=158", src: "canciones/bebe-dame.mp3" },
-            { id: 159, title: "Ojitos Rojos", artist: "Grupo Frontera ft. Ke Personajes", cover: "https://picsum.photos/300/300?random=159", src: "canciones/ojitos-rojos.mp3" },
-            { id: 160, title: "Le Va A Doler", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=160", src: "canciones/le-va-a-doler.mp3" },
-            { id: 161, title: "COSAS DE LA PEDA", artist: "Grupo Frontera ft. Enanitos Verdes", cover: "https://picsum.photos/300/300?random=161", src: "canciones/cosas-de-la-peda.mp3" },
-            { id: 162, title: "Por Qué Será", artist: "Grupo Frontera ft. Maluma", cover: "https://picsum.photos/300/300?random=162", src: "canciones/por-que-sera.mp3" },
-            { id: 163, title: "Mejor Que Te Enamores", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=163", src: "canciones/mejor-que-te-enamores.mp3" },
-            { id: 164, title: "CHINITA", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=164", src: "canciones/chinita.mp3" },
-            { id: 165, title: "Hata Mañana", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=165", src: "canciones/hata-manana.mp3" },
-            { id: 166, title: "Bebe", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=166", src: "canciones/bebe.mp3" },
-            { id: 167, title: "Ya Acabó", artist: "Fuerza Regida ft. Grupo Frontera", cover: "https://picsum.photos/300/300?random=167", src: "canciones/ya-acabo.mp3" },
-            { id: 168, title: "La Pareja Del Año", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=168", src: "canciones/la-pareja-del-ano.mp3" },
-            { id: 169, title: "No Se Manda Solo", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=169", src: "canciones/no-se-manda-solo.mp3" },
-            { id: 170, title: "Disculpe Usted", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=170", src: "canciones/disculpe-usted.mp3" },
-            { id: 171, title: "Los Consejos", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=171", src: "canciones/los-consejos.mp3" },
-            { id: 172, title: "Loras", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=172", src: "canciones/lloras.mp3" },
-            { id: 173, title: "Vete", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=173", src: "canciones/vete-frontera.mp3" },
-            { id: 174, title: "En Esta Despedida", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=174", src: "canciones/en-esta-despedida.mp3" },
-            { id: 175, title: "Borracho y Loco", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=175", src: "canciones/borracho-y-loco.mp3" },
-            { id: 176, title: "Al Valerio", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=176", src: "canciones/al-valerio.mp3" },
-            { id: 177, title: "Me Enamoré", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=177", src: "canciones/me-enamore.mp3" },
-            { id: 178, title: "Ojitos", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=178", src: "canciones/ojitos.mp3" },
-            { id: 179, title: "Cumbia Con G", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=179", src: "canciones/cumbia-con-g.mp3" },
-            { id: 180, title: "No Te Voy A Rogar", artist: "Grupo Frontera", cover: "https://picsum.photos/300/300?random=180", src: "canciones/no-te-voy-a-rogar.mp3" }
-        ];
+        // Estado dinámico sin canciones agregadas a mano
+        let homeSongs = [];
+        let searchSongs = [];
+        let activePlaylist = [];
         let isPlaying = false;
         let currentTrackIndex = -1;
         let currentSongObject = null;
-        let currentSongsDisplayed = [...database];
+        let selectedContextSong = null;
+        let searchDebounceTimer = null;
+
         const audioEngine = document.getElementById('audioEngine');
         audioEngine.volume = 1.0;
 
-        // Control estricto de visibilidad para evitar pausas al reingresar
+        // Consulta en tiempo real a iTunes Search API
+        async function fetchSongsAPI(term, limit = 25) {
+            const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`;
+            const resp = await fetch(url);
+            const data = await resp.json();
+            return (data.results || [])
+                .filter(item => item.previewUrl)
+                .map((item, idx) => ({
+                    id: String(item.trackId || `${term}_${idx}`),
+                    title: item.trackName || 'Sin título',
+                    artist: item.artistName || 'Artista desconocido',
+                    cover: (item.artworkUrl100 || 'https://picsum.photos/300/300').replace('100x100', '300x300'),
+                    src: item.previewUrl
+                }));
+        }
+
+        async function cargarInicioTodas() {
+            const tbody = document.getElementById('allSongsTableBody');
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música en tiempo real...</td></tr>`;
+            try {
+                const artistas = ['Paulo Londra', 'Ozuna', 'Bad Bunny', 'Grupo Frontera'];
+                const listas = await Promise.all(artistas.map(a => fetchSongsAPI(a, 8)));
+                const combinadas = [];
+                const vistos = new Set();
+
+                // Intercalar canciones de los artistas para variedad
+                for (let i = 0; i < 8; i++) {
+                    listas.forEach(lista => {
+                        if (lista[i] && !vistos.has(lista[i].id)) {
+                            vistos.add(lista[i].id);
+                            combinadas.push(lista[i]);
+                        }
+                    });
+                }
+
+                homeSongs = combinadas;
+                renderSongsTable('allSongsTableBody', homeSongs);
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">No se pudo cargar el catálogo. Revisa tu conexión a internet.</td></tr>`;
+            }
+        }
+
         document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "visible" && currentSongObject && isPlaying) {
                 if (audioEngine.paused) {
@@ -693,7 +541,7 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-            renderSongsTable('allSongsTableBody', database);
+            cargarInicioTodas();
         });
 
         function switchTab(tabName) {
@@ -711,6 +559,7 @@
             } else if (tabName === 'search') {
                 document.getElementById('viewSearch').classList.remove('hidden');
                 document.getElementById('navSearch').style.color = '#ffffff';
+                setTimeout(() => document.getElementById('searchInput').focus(), 100);
             } else if (tabName === 'library') {
                 document.getElementById('viewLibrary').classList.remove('hidden');
                 document.getElementById('navLibrary').style.color = '#ffffff';
@@ -745,33 +594,54 @@
                         <img src="https://picsum.photos/100/100?random=202" class="w-12 h-12 rounded-full object-cover">
                         <div><div class="text-white font-bold text-xs">Ozuna Antiguo</div><div class="text-[10px] text-slate-400">Artista</div></div>
                     </div>
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Bad Bunny')">
+                        <img src="https://picsum.photos/100/100?random=203" class="w-12 h-12 rounded-full object-cover">
+                        <div><div class="text-white font-bold text-xs">Bad Bunny</div><div class="text-[10px] text-slate-400">Artista</div></div>
+                    </div>
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Grupo Frontera')">
+                        <img src="https://picsum.photos/100/100?random=204" class="w-12 h-12 rounded-full object-cover">
+                        <div><div class="text-white font-bold text-xs">Grupo Frontera</div><div class="text-[10px] text-slate-400">Artista</div></div>
+                    </div>
                 `;
             }
         }
 
-        function obtenerLikedSongsIDs() {
-            return JSON.parse(localStorage.getItem('at_liked_songs') || '[]');
+        // Favoritos persistentes para cualquier canción en línea
+        function obtenerLikedSongs() {
+            return JSON.parse(localStorage.getItem('at_liked_songs_v2') || '[]');
+        }
+
+        function toggleLikeSong(songObj) {
+            if (!songObj) return;
+            let liked = obtenerLikedSongs();
+            const idx = liked.findIndex(s => s.id === songObj.id);
+            if (idx > -1) {
+                liked.splice(idx, 1);
+            } else {
+                liked.unshift({
+                    id: songObj.id,
+                    title: songObj.title,
+                    artist: songObj.artist,
+                    cover: songObj.cover,
+                    src: songObj.src
+                });
+            }
+            localStorage.setItem('at_liked_songs_v2', JSON.stringify(liked));
+            if (currentSongObject && currentSongObject.id === songObj.id) {
+                actualizarBotonMeGustaUI(songObj.id);
+            }
         }
 
         function toggleLikeCurrentSong() {
-            if (!currentSongObject) return;
-            let liked = obtenerLikedSongsIDs();
-            let index = liked.indexOf(currentSongObject.id);
-
-            if (index > -1) {
-                liked.splice(index, 1);
-            } else {
-                liked.push(currentSongObject.id);
-            }
-            localStorage.setItem('at_liked_songs', JSON.stringify(liked));
-            actualizarBotonMeGustaUI(currentSongObject.id);
+            toggleLikeSong(currentSongObject);
         }
 
         function actualizarBotonMeGustaUI(songId) {
-            let liked = obtenerLikedSongsIDs();
-            const isLiked = liked.includes(songId);
-            const iconHtml = isLiked ? '<i class="fa-solid fa-circle-check text-[#1ed760] text-base"></i>' : '<i class="fa-solid fa-circle-plus text-base"></i>';
-            
+            const liked = obtenerLikedSongs();
+            const isLiked = liked.some(s => s.id === songId);
+            const iconHtml = isLiked
+                ? '<i class="fa-solid fa-circle-check text-[#1ed760] text-base"></i>'
+                : '<i class="fa-solid fa-circle-plus text-base"></i>';
             document.getElementById('playerLikeBtn').innerHTML = iconHtml;
             document.getElementById('modalLikeBtn').innerHTML = iconHtml;
         }
@@ -779,9 +649,8 @@
         function mostrarLikedSongs() {
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = "Tus me gusta";
-            let likedIDs = obtenerLikedSongsIDs();
-            currentSongsDisplayed = database.filter(s => likedIDs.includes(s.id));
-            renderSongsTable('allSongsTableBody', currentSongsDisplayed);
+            homeSongs = obtenerLikedSongs();
+            renderSongsTable('allSongsTableBody', homeSongs);
         }
 
         function toggleLyricsModal() {
@@ -791,7 +660,7 @@
                 if (currentSongObject) {
                     document.getElementById('modalSongTitle').innerText = currentSongObject.title;
                     document.getElementById('modalSongArtist').innerText = currentSongObject.artist;
-                    document.getElementById('modalTopTitle').innerText = currentSongObject.artist + " Popular";
+                    document.getElementById('modalTopTitle').innerText = currentSongObject.artist;
                     document.getElementById('modalSongCover').src = currentSongObject.cover;
                     actualizarBotonMeGustaUI(currentSongObject.id);
                     renderKaraokeLines();
@@ -801,77 +670,101 @@
             }
         }
 
-        function filtrarCategoria(categoria, btnElement) {
+        async function filtrarCategoria(categoria, btnElement) {
             switchTab('home');
-            document.getElementById('mainSectionTitle').innerText = "Sigue reproduciendo";
             if (btnElement) {
                 document.querySelectorAll('#viewHome .spotify-chip').forEach(b => b.classList.remove('active'));
                 btnElement.classList.add('active');
             }
             if (categoria === 'todas') {
-                currentSongsDisplayed = database;
+                document.getElementById('mainSectionTitle').innerText = "Sigue reproduciendo";
+                await cargarInicioTodas();
             } else {
-                currentSongsDisplayed = database.filter(s => s.artist.toLowerCase().includes(categoria.toLowerCase()));
+                await openArtistFolder(categoria);
             }
-            renderSongsTable('allSongsTableBody', currentSongsDisplayed);
         }
 
-        function openArtistFolder(artistName) {
+        async function openArtistFolder(artistName) {
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = artistName;
-            currentSongsDisplayed = database.filter(s => s.artist.toLowerCase().includes(artistName.toLowerCase()));
-            renderSongsTable('allSongsTableBody', currentSongsDisplayed);
+            const tbody = document.getElementById('allSongsTableBody');
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</td></tr>`;
+            try {
+                homeSongs = await fetchSongsAPI(artistName, 25);
+                renderSongsTable('allSongsTableBody', homeSongs);
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">Error al cargar canciones.</td></tr>`;
+            }
+        }
+
+        function explorarGenero(genero) {
+            const input = document.getElementById('searchInput');
+            input.value = genero;
+            handleSearchInput(genero);
         }
 
         function handleSearchInput(query) {
+            clearTimeout(searchDebounceTimer);
             const container = document.getElementById('searchResultsContainer');
             const exploreSection = document.getElementById('searchExploreSection');
-            container.innerHTML = '';
-            
-            if(!query.trim()) {
+
+            if (!query.trim()) {
+                container.innerHTML = '';
                 exploreSection.style.display = 'block';
-                return;
-            }
-            
-            exploreSection.style.display = 'none';
-            const q = query.toLowerCase();
-            const res = database.filter(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
-            
-            if (res.length === 0) {
-                container.innerHTML = `<div class="text-slate-400 text-xs py-4 text-center">No se encontraron canciones.</div>`;
+                searchSongs = [];
                 return;
             }
 
-            res.forEach(song => {
-                const realIdx = database.findIndex(s => s.id === song.id);
-                container.innerHTML += `
-                    <div onclick="playSongIndex(${realIdx})" class="flex items-center justify-between p-2.5 bg-[#181818] rounded-xl cursor-pointer hover:bg-[#282828] transition">
-                        <div class="flex items-center gap-3">
-                            <img src="${song.cover}" class="w-10 h-10 rounded object-cover">
-                            <div>
-                                <div class="text-white font-bold text-xs">${song.title}</div>
-                                <div class="text-[10px] text-slate-400">${song.artist}</div>
+            exploreSection.style.display = 'none';
+            container.innerHTML = `<div class="text-slate-400 text-xs py-6 text-center"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando "${query}"...</div>`;
+
+            searchDebounceTimer = setTimeout(async () => {
+                try {
+                    searchSongs = await fetchSongsAPI(query, 25);
+                    container.innerHTML = '';
+
+                    if (searchSongs.length === 0) {
+                        container.innerHTML = `<div class="text-slate-400 text-xs py-6 text-center">No se encontraron canciones para "${query}".</div>`;
+                        return;
+                    }
+
+                    searchSongs.forEach((song, idx) => {
+                        const row = document.createElement('div');
+                        row.className = "flex items-center justify-between p-2.5 bg-[#181818] rounded-xl cursor-pointer hover:bg-[#282828] transition";
+                        row.onclick = () => playFromList(searchSongs, idx);
+                        row.innerHTML = `
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
+                                <div class="overflow-hidden">
+                                    <div class="text-white font-bold text-xs truncate"></div>
+                                    <div class="text-[10px] text-slate-400 truncate"></div>
+                                </div>
                             </div>
-                        </div>
-                        <i class="fa-solid fa-play text-[#1ed760] text-xs pr-2"></i>
-                    </div>
-                `;
-            });
+                            <i class="fa-solid fa-play text-[#1ed760] text-xs pr-2"></i>
+                        `;
+                        row.querySelector('.text-white').textContent = song.title;
+                        row.querySelector('.text-slate-400').textContent = song.artist;
+                        container.appendChild(row);
+                    });
+                } catch (err) {
+                    console.error(err);
+                    container.innerHTML = `<div class="text-rose-400 text-xs py-6 text-center">Error al buscar en tiempo real.</div>`;
+                }
+            }, 350);
         }
 
         function renderSongsTable(tableBodyId, songsList) {
             const tbody = document.getElementById(tableBodyId);
-            if(!tbody) return;
+            if (!tbody) return;
             tbody.innerHTML = '';
-            if(songsList.length === 0) {
+            if (songsList.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-6 text-xs">No hay canciones en esta lista.</td></tr>`;
                 return;
             }
-            songsList.forEach((song) => {
-                const realIdx = database.findIndex(s => s.id === song.id);
+            songsList.forEach((song, idx) => {
                 const isCurrent = (currentSongObject && currentSongObject.id === song.id && isPlaying);
-
-                let indicatorHTML = isCurrent ? `
+                const indicatorHTML = isCurrent ? `
                     <div class="playing-icon">
                         <div class="playing-bar"></div>
                         <div class="playing-bar"></div>
@@ -879,27 +772,44 @@
                     </div>
                 ` : `<i class="fa-solid fa-play text-slate-400 text-xs"></i>`;
 
-                tbody.innerHTML += `
-                    <tr id="song-row-${realIdx}" class="hover:bg-[#282828] cursor-pointer transition">
-                        <td class="py-2.5 px-2 flex items-center gap-3" onclick="playSongIndex(${realIdx})">
-                            <div class="w-5 flex justify-center indicator-cell">${indicatorHTML}</div>
-                            <img src="${song.cover}" class="w-10 h-10 rounded object-cover">
-                            <div>
-                                <div class="title-cell ${isCurrent ? 'text-[#1ed760]' : 'text-white'} font-bold text-xs truncate">${song.title}</div>
-                                <div class="text-[10px] text-slate-400 truncate">${song.artist}</div>
-                            </div>
-                        </td>
-                        <td class="text-right pr-2">
-                            <button onclick="event.stopPropagation(); abrirMenuOpciones(event, '${song.title}')" class="text-slate-400 hover:text-white p-2"><i class="fa-solid fa-ellipsis-vertical text-xs"></i></button>
-                        </td>
-                    </tr>
+                const tr = document.createElement('tr');
+                tr.id = `song-row-${song.id}`;
+                tr.className = "hover:bg-[#282828] cursor-pointer transition";
+
+                const tdMain = document.createElement('td');
+                tdMain.className = "py-2.5 px-2 flex items-center gap-3";
+                tdMain.onclick = () => playFromList(homeSongs, idx);
+                tdMain.innerHTML = `
+                    <div class="w-5 flex justify-center indicator-cell">${indicatorHTML}</div>
+                    <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
+                    <div class="overflow-hidden">
+                        <div class="title-cell ${currentSongObject && currentSongObject.id === song.id ? 'text-[#1ed760]' : 'text-white'} font-bold text-xs truncate"></div>
+                        <div class="artist-cell text-[10px] text-slate-400 truncate"></div>
+                    </div>
                 `;
+                tdMain.querySelector('.title-cell').textContent = song.title;
+                tdMain.querySelector('.artist-cell').textContent = song.artist;
+
+                const tdMenu = document.createElement('td');
+                tdMenu.className = "text-right pr-2";
+                const btnMenu = document.createElement('button');
+                btnMenu.className = "text-slate-400 hover:text-white p-2";
+                btnMenu.innerHTML = '<i class="fa-solid fa-ellipsis-vertical text-xs"></i>';
+                btnMenu.onclick = (e) => {
+                    e.stopPropagation();
+                    abrirMenuOpciones(e, song);
+                };
+                tdMenu.appendChild(btnMenu);
+
+                tr.appendChild(tdMain);
+                tr.appendChild(tdMenu);
+                tbody.appendChild(tr);
             });
         }
 
         function actualizarIndicadoresVisuales() {
-            database.forEach((song, idx) => {
-                const row = document.getElementById(`song-row-${idx}`);
+            homeSongs.forEach((song) => {
+                const row = document.getElementById(`song-row-${song.id}`);
                 if (!row) return;
                 const indCell = row.querySelector('.indicator-cell');
                 const titleCell = row.querySelector('.title-cell');
@@ -925,7 +835,8 @@
             });
         }
 
-        function abrirMenuOpciones(e, titulo) {
+        function abrirMenuOpciones(e, songObj) {
+            selectedContextSong = songObj;
             const menu = document.getElementById('spotifyContextMenu');
             menu.style.display = 'block';
             menu.style.left = Math.min(e.clientX - 180, window.innerWidth - 250) + 'px';
@@ -937,13 +848,19 @@
         });
 
         function menuAccion(accion) {
+            if (accion === 'megusta' && selectedContextSong) {
+                toggleLikeSong(selectedContextSong);
+                alert(`Guardada en Tus me gusta: ${selectedContextSong.title}`);
+                return;
+            }
             alert(`Acción seleccionada: ${accion}`);
         }
 
-        function playSongIndex(idx) {
-            if (idx < 0 || idx >= database.length) return;
+        function playFromList(list, idx) {
+            if (!list || idx < 0 || idx >= list.length) return;
+            activePlaylist = list;
             currentTrackIndex = idx;
-            currentSongObject = database[idx];
+            currentSongObject = activePlaylist[idx];
 
             document.getElementById('playerTitle').innerText = currentSongObject.title;
             document.getElementById('playerArtist').innerText = currentSongObject.artist;
@@ -951,7 +868,7 @@
             
             document.getElementById('modalSongTitle').innerText = currentSongObject.title;
             document.getElementById('modalSongArtist').innerText = currentSongObject.artist;
-            document.getElementById('modalTopTitle').innerText = currentSongObject.artist + " Popular";
+            document.getElementById('modalTopTitle').innerText = currentSongObject.artist;
             document.getElementById('modalSongCover').src = currentSongObject.cover;
 
             audioEngine.src = currentSongObject.src;
@@ -977,7 +894,10 @@
         }
 
         function togglePlay() {
-            if (!currentSongObject) { playSongIndex(0); return; }
+            if (!currentSongObject) {
+                if (homeSongs.length > 0) playFromList(homeSongs, 0);
+                return;
+            }
             if (isPlaying) {
                 audioEngine.pause();
             } else {
@@ -986,11 +906,18 @@
         }
 
         function nextSong() {
-            playSongIndex((currentTrackIndex + 1) % database.length);
+            if (activePlaylist.length === 0) return;
+            if (isShuffle) {
+                const randomIdx = Math.floor(Math.random() * activePlaylist.length);
+                playFromList(activePlaylist, randomIdx);
+            } else {
+                playFromList(activePlaylist, (currentTrackIndex + 1) % activePlaylist.length);
+            }
         }
 
         function prevSong() {
-            playSongIndex((currentTrackIndex - 1 + database.length) % database.length);
+            if (activePlaylist.length === 0) return;
+            playFromList(activePlaylist, (currentTrackIndex - 1 + activePlaylist.length) % activePlaylist.length);
         }
 
         let isShuffle = false;
@@ -1010,19 +937,15 @@
         audioEngine.addEventListener('ended', () => {
             if (isRepeat) {
                 audioEngine.play();
-            } else if (isShuffle) {
-                let randomIdx = Math.floor(Math.random() * database.length);
-                playSongIndex(randomIdx);
             } else {
                 nextSong();
             }
         });
 
-        // Optimizador de bucle de tiempo para evitar lag en dispositivos móviles
         let lastUpdate = 0;
         audioEngine.addEventListener('timeupdate', () => {
             let now = Date.now();
-            if (now - lastUpdate < 250) return; // Limita las actualizaciones a 4 veces por segundo para evitar el lag
+            if (now - lastUpdate < 250) return;
             lastUpdate = now;
 
             if (audioEngine.duration) {
@@ -1054,14 +977,14 @@
         });
 
         function seekAudio(val) {
-            if(audioEngine.duration) {
+            if (audioEngine.duration) {
                 audioEngine.currentTime = (val / 100) * audioEngine.duration;
             }
         }
 
         function buscarLetraGoogle() {
             if (!currentSongObject) return;
-            window.open(`https://www.google.com/search?q=letra+${currentSongObject.title}+${currentSongObject.artist}`, '_blank');
+            window.open(`https://www.google.com/search?q=letra+${encodeURIComponent(currentSongObject.title + ' ' + currentSongObject.artist)}`, '_blank');
         }
 
         function obtenerLetraGuardada(songId) {
@@ -1110,11 +1033,16 @@
                 container.innerHTML = `<div class="text-slate-300 text-sm py-10 text-center">Haz clic arriba en el icono del micrófono 🎤 para pegar la letra de esta canción.</div>`;
                 return;
             }
-            const duracion = audioEngine.duration || 180;
+            const duracion = audioEngine.duration || 30;
             const paso = duracion / (customLines.length + 1);
             currentSongObject.computedLyrics = customLines.map((text, idx) => ({ time: (idx + 1) * paso, text }));
             currentSongObject.computedLyrics.forEach((line, idx) => {
-                container.innerHTML += `<div id="lyric-line-${idx}" class="karaoke-line text-slate-300" onclick="audioEngine.currentTime = ${line.time}">${line.text}</div>`;
+                const div = document.createElement('div');
+                div.id = `lyric-line-${idx}`;
+                div.className = "karaoke-line text-slate-300";
+                div.textContent = line.text;
+                div.onclick = () => { audioEngine.currentTime = line.time; };
+                container.appendChild(div);
             });
         }
 
@@ -1140,7 +1068,7 @@
             document.getElementById('userModal').style.display = 'none';
         }
         function cargarClientesAdmin() {
-            if(!db) return;
+            if (!db) return;
             db.collection("clientes").get().then((snap) => {
                 const tbody = document.getElementById('clientesTableBody');
                 tbody.innerHTML = '';
@@ -1164,7 +1092,7 @@
             });
         }
         function activarCliente(id) {
-            if(!db) return;
+            if (!db) return;
             let now = new Date();
             let venc = new Date();
             venc.setMonth(venc.getMonth() + 1);
@@ -1178,15 +1106,15 @@
             });
         }
         function desactivarCliente(id) {
-            if(!db) return;
+            if (!db) return;
             db.collection("clientes").doc(id).update({ paid: false }).then(() => {
                 alert("Usuario desactivado correctamente. Ya no podrá ingresar.");
                 cargarClientesAdmin();
             });
         }
         function eliminarCliente(id) {
-            if(!db) return;
-            if(confirm("¿Estás seguro de eliminar este registro permanentemente?")) {
+            if (!db) return;
+            if (confirm("¿Estás seguro de eliminar este registro permanentemente?")) {
                 db.collection("clientes").doc(id).delete().then(() => {
                     alert("Cliente eliminado.");
                     cargarClientesAdmin();
@@ -1195,8 +1123,8 @@
         }
         function intentarIngresarCode() {
             const inputVal = document.getElementById('clientRegDni').value.trim();
-            if(!inputVal) { alert("Ingresa tu DNI o Código."); return; }
-            if(!db) { alert("Sin conexión."); return; }
+            if (!inputVal) { alert("Ingresa tu DNI o Código."); return; }
+            if (!db) { alert("Sin conexión."); return; }
             db.collection("clientes").where("dni", "==", inputVal).get().then((snapDni) => {
                 if (!snapDni.empty) {
                     validarEstadoCliente(snapDni.docs[0]);
@@ -1221,7 +1149,7 @@
             const nombre = document.getElementById('clientRegName').value.trim();
             const dni = document.getElementById('clientRegDni').value.trim();
             if (!nombre || !dni) { alert("Completa tus datos."); return; }
-            if(!db) { alert("Sin conexión a Firebase."); return; }
+            if (!db) { alert("Sin conexión a Firebase."); return; }
             db.collection("clientes").add({
                 cliente: nombre, dni: dni, codigo: dni, paid: false,
                 fechaActivacion: "", fechaVencimiento: "", fechaRegistro: new Date().toISOString()
