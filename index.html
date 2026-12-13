@@ -53,7 +53,6 @@
             border-radius: 20px;
             white-space: nowrap;
             transition: background 0.2s;
-            flex-shrink: 0;
         }
         .spotify-chip.active {
             background: #ffffff;
@@ -98,14 +97,14 @@
             cursor: pointer;
             padding: 12px 16px;
             opacity: 0.4;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 700;
             line-height: 1.3;
             text-align: left;
         }
         .karaoke-line.active {
             color: #ffffff !important;
-            font-size: 1.85rem !important;
+            font-size: 2rem !important;
             font-weight: 800 !important;
             opacity: 1 !important;
             text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
@@ -113,19 +112,19 @@
         .karaoke-line.passed {
             color: #94a3b8;
             opacity: 0.6;
-            font-size: 1.25rem;
+            font-size: 1.3rem;
         }
     </style>
 </head>
-<body class="w-full flex flex-col bg-black text-xs sm:text-sm overflow-hidden">
+<body class="h-[100dvh] w-full flex flex-col bg-black text-xs sm:text-sm overflow-hidden">
     
     <!-- BARRA SUPERIOR CON BOTÓN SALIR -->
-    <header class="flex items-center justify-between px-3 py-2 bg-black border-b border-[#282828] flex-shrink-0 z-30 w-full">
-        <div class="flex items-center gap-2 min-w-0">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-cyan-400 flex items-center justify-center font-bold text-white text-xs shadow flex-shrink-0">AT</div>
-            <span class="font-bold text-white text-xs tracking-wider truncate">AT MUSIC</span>
+    <header class="flex items-center justify-between px-3 py-2 bg-black border-b border-[#282828] flex-shrink-0 z-30">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-cyan-400 flex items-center justify-center font-bold text-white text-xs shadow">AT</div>
+            <span class="font-bold text-white text-xs tracking-wider">AT MUSIC</span>
         </div>
-        <button onclick="abrirPaywallModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 shadow transition flex-shrink-0">
+        <button onclick="abrirPaywallModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 shadow transition">
             <i class="fa-solid fa-power-off"></i> Salir
         </button>
     </header>
@@ -215,11 +214,11 @@
     </div>
 
     <!-- CONTENEDOR PRINCIPAL DE VISTAS MÓVILES -->
-    <div class="flex-1 flex flex-col w-full max-w-full p-2 gap-2 relative overflow-hidden pb-36">
+    <div class="flex-1 flex flex-col w-full p-2 gap-2 relative overflow-hidden pb-36">
         
         <!-- VISTA 1: INICIO -->
         <div id="viewHome" class="flex-1 flex flex-col space-y-2 overflow-y-auto overflow-x-hidden w-full">
-            <div class="flex items-center gap-2 overflow-x-auto py-1 flex-shrink-0 no-scrollbar w-full">
+            <div class="flex items-center gap-2 overflow-x-auto py-1 flex-shrink-0 no-scrollbar">
                 <button class="spotify-chip active" onclick="filtrarCategoria('todas', this)">Todas</button>
                 <button class="spotify-chip" onclick="filtrarCategoria('Paulo Londra', this)">Paulo Londra</button>
                 <button class="spotify-chip" onclick="filtrarCategoria('Ozuna', this)">Ozuna</button>
@@ -250,28 +249,30 @@
                 <div class="flex items-center justify-between mb-2 pt-1">
                     <h2 class="text-sm font-bold text-white truncate" id="mainSectionTitle">Sigue reproduciendo</h2>
                 </div>
-                <div class="bg-[#121212] rounded-xl p-1.5 w-full overflow-hidden">
-                    <div id="allSongsTableBody" class="divide-y divide-[#282828] text-xs w-full"></div>
+                <div class="bg-[#121212] rounded-xl p-2 w-full overflow-hidden">
+                    <table class="w-full table-fixed text-left border-collapse">
+                        <tbody id="allSongsTableBody" class="divide-y divide-[#282828] text-xs"></tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
         <!-- VISTA 2: BUSCAR -->
-        <div id="viewSearch" class="flex-1 flex flex-col space-y-3 overflow-y-auto overflow-x-hidden hidden w-full">
+        <div id="viewSearch" class="flex-1 flex flex-col space-y-3 overflow-y-auto overflow-x-hidden w-full hidden">
             <div class="flex items-center justify-between pt-1">
                 <h1 class="text-lg font-black text-white">Buscar</h1>
                 <i class="fa-solid fa-camera text-white text-base"></i>
             </div>
-            <div class="relative w-full">
+            <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-black text-xs"></i>
                 <input type="text" id="searchInput" oninput="handleSearchInput(this.value)" placeholder="¿Qué quieres escuchar?" class="w-full bg-white text-black pl-9 pr-3 py-2.5 rounded-lg text-xs font-semibold focus:outline-none">
             </div>
             
-            <div id="searchResultsContainer" class="space-y-1.5 pt-1 w-full overflow-hidden"></div>
+            <div id="searchResultsContainer" class="space-y-1.5 pt-1 w-full min-w-0"></div>
 
-            <div id="searchExploreSection" class="w-full">
+            <div id="searchExploreSection">
                 <div class="text-xs font-bold text-white pt-1 pb-2">Explorar todo</div>
-                <div class="grid grid-cols-2 gap-2.5 w-full">
+                <div class="grid grid-cols-2 gap-2.5">
                     <div onclick="explorarGenero('Reggaeton')" class="bg-pink-600 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
                         Música
                         <img src="https://picsum.photos/80/80?random=301" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
@@ -293,18 +294,18 @@
         </div>
 
         <!-- VISTA 3: TU BIBLIOTECA -->
-        <div id="viewLibrary" class="flex-1 flex flex-col space-y-3 overflow-y-auto overflow-x-hidden hidden w-full">
+        <div id="viewLibrary" class="flex-1 flex flex-col space-y-3 overflow-y-auto overflow-x-hidden w-full hidden">
             <div class="flex items-center justify-between pt-1">
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center font-bold text-white text-xs flex-shrink-0">AT</div>
-                    <h1 class="text-lg font-black text-white truncate">Tu biblioteca</h1>
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center font-bold text-white text-xs">AT</div>
+                    <h1 class="text-lg font-black text-white">Tu biblioteca</h1>
                 </div>
-                <div class="flex items-center gap-4 text-white text-base flex-shrink-0">
+                <div class="flex items-center gap-4 text-white text-base">
                     <i class="fa-solid fa-magnifying-glass cursor-pointer" onclick="switchTab('search')"></i>
                     <i class="fa-solid fa-plus cursor-pointer" onclick="alert('Crea una playlist nueva')"></i>
                 </div>
             </div>
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
                 <button class="spotify-chip active" onclick="filtrarBiblioteca('playlists', this)">Playlists</button>
                 <button class="spotify-chip" onclick="filtrarBiblioteca('podcasts', this)">Podcasts</button>
                 <button class="spotify-chip" onclick="filtrarBiblioteca('artistas', this)">Artistas</button>
@@ -313,7 +314,7 @@
                 <span><i class="fa-solid fa-arrow-down-up"></i> Recientes</span>
                 <i class="fa-solid fa-table-cells text-white"></i>
             </div>
-            <div id="libraryContentList" class="space-y-2.5 w-full">
+            <div id="libraryContentList" class="space-y-2.5">
                 <div class="flex items-center gap-3 cursor-pointer" onclick="mostrarLikedSongs()">
                     <div class="w-12 h-12 rounded bg-gradient-to-br from-indigo-600 to-purple-400 flex items-center justify-center text-white flex-shrink-0"><i class="fa-solid fa-heart"></i></div>
                     <div class="min-w-0">
@@ -347,19 +348,24 @@
 
     </div>
 
+    <!-- REPRODUCTOR YOUTUBE COMPLETAMENTE OCULTO -->
+    <div style="position: fixed; top: -9999px; left: -9999px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; z-index: -1;">
+        <div id="ytPlayer"></div>
+    </div>
+
     <!-- MODAL PANTALLA COMPLETA A ANCHO COMPLETO -->
-    <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto w-full">
+    <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto">
         <div class="flex items-center justify-between pb-2 flex-shrink-0">
             <button onclick="toggleLyricsModal()" class="text-white text-lg"><i class="fa-solid fa-chevron-down"></i></button>
             <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider truncate px-3">AT Music</span>
-            <div class="flex items-center gap-4 text-white text-base flex-shrink-0">
+            <div class="flex items-center gap-4 text-white text-base">
                 <i class="fa-brands fa-google cursor-pointer" onclick="buscarLetraGoogle()" title="Buscar letra en Google"></i>
                 <i class="fa-solid fa-microphone text-[#1ed760] cursor-pointer" onclick="toggleEditMode()" title="Editar o pegar letra"></i>
                 <i class="fa-solid fa-ellipsis-vertical cursor-pointer"></i>
             </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto relative py-8 px-2 text-left select-none flex flex-col justify-start">
+        <div class="flex-1 overflow-y-auto relative py-10 px-4 text-left select-none flex flex-col justify-start">
             <div id="lyricsViewPanel" class="space-y-6 w-full max-w-2xl mx-auto">
                 <div id="karaokeContainer" class="space-y-6">
                     <div class="text-slate-400 text-sm py-10">Reproduce una canción para ver la letra sincronizada aquí. O usa el botón de micrófono para pegarla.</div>
@@ -378,9 +384,9 @@
 
         <div class="flex-shrink-0 pt-2 border-t border-white/10 space-y-2">
             <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="flex items-center gap-2.5 overflow-hidden min-w-0 flex-1">
                     <img id="modalSongCover" src="https://picsum.photos/100/100?random=1" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <div class="min-w-0 flex-1">
+                    <div class="overflow-hidden min-w-0 flex-1">
                         <h3 id="modalSongTitle" class="text-white font-bold text-xs truncate">Canción</h3>
                         <p id="modalSongArtist" class="text-slate-300 text-[10px] truncate">Artista</p>
                     </div>
@@ -408,9 +414,9 @@
     <footer class="fixed bottom-0 left-0 w-full bg-[#121212] border-t border-[#282828] z-40 flex flex-col">
         
         <div class="px-2 pt-2 pb-1.5 bg-[#421414] mx-2 mt-1.5 rounded-xl shadow-lg flex items-center justify-between gap-2 border border-[#5c1c1c] cursor-pointer" onclick="toggleLyricsModal()">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="flex items-center gap-2.5 overflow-hidden min-w-0 flex-1">
                 <img id="playerCover" src="https://picsum.photos/100/100?random=11" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                <div class="min-w-0 flex-1">
+                <div class="overflow-hidden min-w-0 flex-1">
                     <div id="playerTitle" class="text-white font-bold text-xs truncate">Selecciona una canción</div>
                     <div id="playerArtist" class="text-slate-300 text-[10px] truncate">AT Music</div>
                 </div>
@@ -446,11 +452,6 @@
             </button>
         </div>
     </footer>
-
-    <!-- REPRODUCTOR YOUTUBE COMPLETAMENTE OCULTO -->
-    <div style="position: fixed; top: -9999px; left: -9999px; width: 200px; height: 200px; opacity: 0; pointer-events: none; overflow: hidden;">
-        <div id="ytPlayer"></div>
-    </div>
 
     <!-- LIBRERÍAS DE FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -494,6 +495,7 @@
         let searchDebounceTimer = null;
         let latestSearchId = 0;
 
+        // Inicialización segura del reproductor de YouTube oculto
         function initYouTubePlayer() {
             if (ytPlayer) return;
             const playerVars = {
@@ -555,13 +557,14 @@
                         if (activePlaylist.length > 1 && consecutiveErrors < 5) {
                             setTimeout(() => nextSong(), 800);
                         } else {
-                            document.getElementById('playerArtist').innerText = "Prueba con otra versión (ej. 'letra')";
+                            document.getElementById('playerArtist').innerText = "Prueba con otra versión (ej. 'letra' o 'audio')";
                         }
                     }
                 }
             });
         }
 
+        // Definir callback ANTES de cargar el script de YouTube
         window.onYouTubeIframeAPIReady = initYouTubePlayer;
         (function cargarScriptYouTube() {
             if (window.YT && window.YT.Player) {
@@ -579,6 +582,7 @@
             return txt.value;
         }
 
+        // Búsqueda en tiempo real de canciones completas en YouTube
         async function fetchSongsYouTube(query, maxResults = 20) {
             const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=${maxResults}&q=${encodeURIComponent(query)}&key=${YOUTUBE_API_KEY}`;
             const resp = await fetch(url);
@@ -600,14 +604,14 @@
         }
 
         async function cargarInicioTodas() {
-            const container = document.getElementById('allSongsTableBody');
-            container.innerHTML = `<div class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música completa...</div>`;
+            const tbody = document.getElementById('allSongsTableBody');
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música completa...</td></tr>`;
             try {
                 homeSongs = await fetchSongsYouTube('Paulo Londra Ozuna Bad Bunny Grupo Frontera', 20);
                 renderSongsTable('allSongsTableBody', homeSongs);
             } catch (err) {
                 console.error(err);
-                container.innerHTML = `<div class="text-center text-rose-400 py-6 text-xs px-2">Error al cargar: ${err.message}</div>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">Error al cargar: ${err.message}</td></tr>`;
             }
         }
 
@@ -757,14 +761,14 @@
         async function openArtistFolder(artistName) {
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = artistName;
-            const container = document.getElementById('allSongsTableBody');
-            container.innerHTML = `<div class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</div>`;
+            const tbody = document.getElementById('allSongsTableBody');
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</td></tr>`;
             try {
                 homeSongs = await fetchSongsYouTube(artistName, 20);
                 renderSongsTable('allSongsTableBody', homeSongs);
             } catch (err) {
                 console.error(err);
-                container.innerHTML = `<div class="text-center text-rose-400 py-6 text-xs">Error al cargar canciones.</div>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">Error al cargar canciones.</td></tr>`;
             }
         }
 
@@ -809,9 +813,9 @@
                         row.className = "flex items-center justify-between gap-2 p-2.5 bg-[#181818] rounded-xl cursor-pointer hover:bg-[#282828] transition w-full overflow-hidden";
                         row.onclick = () => playFromList(snapshotList, idx);
                         row.innerHTML = `
-                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="flex items-center gap-3 overflow-hidden min-w-0 flex-1">
                                 <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                                <div class="min-w-0 flex-1">
+                                <div class="overflow-hidden min-w-0 flex-1">
                                     <div class="text-white font-bold text-xs truncate"></div>
                                     <div class="text-[10px] text-slate-400 truncate"></div>
                                 </div>
@@ -830,12 +834,12 @@
             }, 400);
         }
 
-        function renderSongsTable(containerId, songsList) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            container.innerHTML = '';
+        function renderSongsTable(tableBodyId, songsList) {
+            const tbody = document.getElementById(tableBodyId);
+            if (!tbody) return;
+            tbody.innerHTML = '';
             if (songsList.length === 0) {
-                container.innerHTML = `<div class="text-center text-slate-400 py-6 text-xs">No hay canciones en esta lista.</div>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-6 text-xs">No hay canciones en esta lista.</td></tr>`;
                 return;
             }
             const snapshotList = [...songsList];
@@ -849,35 +853,40 @@
                     </div>
                 ` : `<i class="fa-solid fa-play text-slate-400 text-xs"></i>`;
 
-                const row = document.createElement('div');
-                row.id = `song-row-${song.id}`;
-                row.className = "flex items-center justify-between gap-2 py-2.5 px-1.5 hover:bg-[#282828] cursor-pointer transition w-full overflow-hidden";
+                const tr = document.createElement('tr');
+                tr.id = `song-row-${song.id}`;
+                tr.className = "hover:bg-[#282828] cursor-pointer transition";
 
-                const leftPart = document.createElement('div');
-                leftPart.className = "flex items-center gap-2.5 min-w-0 flex-1";
-                leftPart.onclick = () => playFromList(snapshotList, idx);
-                leftPart.innerHTML = `
-                    <div class="w-5 flex justify-center flex-shrink-0 indicator-cell">${indicatorHTML}</div>
-                    <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div class="title-cell ${currentSongObject && currentSongObject.id === song.id ? 'text-[#1ed760]' : 'text-white'} font-bold text-xs truncate"></div>
-                        <div class="artist-cell text-[10px] text-slate-400 truncate"></div>
+                const tdMain = document.createElement('td');
+                tdMain.className = "py-2.5 px-2 overflow-hidden";
+                tdMain.onclick = () => playFromList(snapshotList, idx);
+                tdMain.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0 w-full">
+                        <div class="w-5 flex justify-center flex-shrink-0 indicator-cell">${indicatorHTML}</div>
+                        <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
+                        <div class="overflow-hidden min-w-0 flex-1">
+                            <div class="title-cell ${currentSongObject && currentSongObject.id === song.id ? 'text-[#1ed760]' : 'text-white'} font-bold text-xs truncate"></div>
+                            <div class="artist-cell text-[10px] text-slate-400 truncate"></div>
+                        </div>
                     </div>
                 `;
-                leftPart.querySelector('.title-cell').textContent = song.title;
-                leftPart.querySelector('.artist-cell').textContent = song.artist;
+                tdMain.querySelector('.title-cell').textContent = song.title;
+                tdMain.querySelector('.artist-cell').textContent = song.artist;
 
+                const tdMenu = document.createElement('td');
+                tdMenu.className = "w-10 text-right pr-1";
                 const btnMenu = document.createElement('button');
-                btnMenu.className = "text-slate-400 hover:text-white p-2 flex-shrink-0";
+                btnMenu.className = "text-slate-400 hover:text-white p-2";
                 btnMenu.innerHTML = '<i class="fa-solid fa-ellipsis-vertical text-xs"></i>';
                 btnMenu.onclick = (e) => {
                     e.stopPropagation();
                     abrirMenuOpciones(e, song);
                 };
+                tdMenu.appendChild(btnMenu);
 
-                row.appendChild(leftPart);
-                row.appendChild(btnMenu);
-                container.appendChild(row);
+                tr.appendChild(tdMain);
+                tr.appendChild(tdMenu);
+                tbody.appendChild(tr);
             });
         }
 
@@ -913,8 +922,8 @@
             selectedContextSong = songObj;
             const menu = document.getElementById('spotifyContextMenu');
             menu.style.display = 'block';
-            menu.style.left = Math.max(10, Math.min(e.clientX - 200, window.innerWidth - 250)) + 'px';
-            menu.style.top = Math.max(10, Math.min(e.clientY, window.innerHeight - 300)) + 'px';
+            menu.style.left = Math.max(8, Math.min(e.clientX - 200, window.innerWidth - 250)) + 'px';
+            menu.style.top = Math.max(8, Math.min(e.clientY, window.innerHeight - 300)) + 'px';
         }
 
         window.addEventListener('click', () => {
