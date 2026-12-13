@@ -16,18 +16,13 @@
             --spotify-card: #181818;
             --spotify-hover: #282828;
         }
-        html, body {
+        body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--at-dark);
             color: #ffffff;
             user-select: none;
             -webkit-user-select: none;
             overflow: hidden;
-            width: 100%;
-            max-width: 100vw;
-            height: 100dvh;
-            margin: 0;
-            padding: 0;
         }
         ::-webkit-scrollbar {
             width: 4px;
@@ -40,13 +35,6 @@
             background: #282828;
             border-radius: 4px;
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
         .spotify-chip {
             background: #262626;
             color: #ffffff;
@@ -55,7 +43,6 @@
             padding: 6px 14px;
             border-radius: 20px;
             white-space: nowrap;
-            flex-shrink: 0;
             transition: background 0.2s;
         }
         .spotify-chip.active {
@@ -99,17 +86,16 @@
         .karaoke-line {
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
-            padding: 10px 12px;
+            padding: 12px 16px;
             opacity: 0.4;
-            font-size: 1.35rem;
+            font-size: 1.5rem;
             font-weight: 700;
             line-height: 1.3;
             text-align: left;
-            word-break: break-word;
         }
         .karaoke-line.active {
             color: #ffffff !important;
-            font-size: 1.75rem !important;
+            font-size: 2rem !important;
             font-weight: 800 !important;
             opacity: 1 !important;
             text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
@@ -117,19 +103,19 @@
         .karaoke-line.passed {
             color: #94a3b8;
             opacity: 0.6;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
         }
     </style>
 </head>
-<body class="h-[100dvh] w-full max-w-[100vw] flex flex-col bg-black text-xs sm:text-sm overflow-hidden">
+<body class="h-screen w-full flex flex-col bg-black text-xs sm:text-sm overflow-hidden">
     
     <!-- BARRA SUPERIOR CON BOTÓN SALIR -->
-    <header class="flex items-center justify-between px-3 py-2 bg-black border-b border-[#282828] flex-shrink-0 z-30 w-full">
-        <div class="flex items-center gap-2 min-w-0">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-cyan-400 flex items-center justify-center font-bold text-white text-xs shadow flex-shrink-0">AT</div>
-            <span class="font-bold text-white text-xs tracking-wider truncate">AT MUSIC</span>
+    <header class="flex items-center justify-between px-3 py-2 bg-black border-b border-[#282828] flex-shrink-0 z-30">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-cyan-400 flex items-center justify-center font-bold text-white text-xs shadow">AT</div>
+            <span class="font-bold text-white text-xs tracking-wider">AT MUSIC</span>
         </div>
-        <button onclick="abrirPaywallModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 shadow transition flex-shrink-0">
+        <button onclick="abrirPaywallModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 shadow transition">
             <i class="fa-solid fa-power-off"></i> Salir
         </button>
     </header>
@@ -219,11 +205,11 @@
     </div>
 
     <!-- CONTENEDOR PRINCIPAL DE VISTAS MÓVILES -->
-    <div class="flex-1 flex flex-col w-full max-w-full px-2.5 pt-2 gap-2 relative overflow-hidden pb-36">
+    <div class="flex-1 flex flex-col w-full p-2 gap-2 relative overflow-hidden pb-36">
         
         <!-- VISTA 1: INICIO -->
-        <div id="viewHome" class="flex-1 flex flex-col space-y-2.5 overflow-y-auto overflow-x-hidden w-full">
-            <div class="flex items-center gap-2 overflow-x-auto py-1 flex-shrink-0 no-scrollbar w-full">
+        <div id="viewHome" class="flex-1 flex flex-col space-y-2 overflow-y-auto">
+            <div class="flex items-center gap-2 overflow-x-auto py-1 flex-shrink-0 no-scrollbar">
                 <button class="spotify-chip active" onclick="filtrarCategoria('todas', this)">Todas</button>
                 <button class="spotify-chip" onclick="filtrarCategoria('Paulo Londra', this)">Paulo Londra</button>
                 <button class="spotify-chip" onclick="filtrarCategoria('Ozuna', this)">Ozuna</button>
@@ -231,66 +217,67 @@
                 <button class="spotify-chip" onclick="filtrarCategoria('Grupo Frontera', this)">Grupo Frontera</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 flex-shrink-0 w-full">
-                <div onclick="openArtistFolder('Paulo Londra')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5 min-w-0">
-                    <img src="https://picsum.photos/100/100?random=201" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <span class="text-white font-bold text-xs truncate min-w-0 flex-1">Paulo Londra</span>
+            <div class="grid grid-cols-2 gap-2 flex-shrink-0">
+                <div onclick="openArtistFolder('Paulo Londra')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5">
+                    <img src="https://picsum.photos/100/100?random=201" class="w-10 h-10 rounded-l object-cover">
+                    <span class="text-white font-bold text-xs truncate">Paulo Londra</span>
                 </div>
-                <div onclick="openArtistFolder('Ozuna')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5 min-w-0">
-                    <img src="https://picsum.photos/100/100?random=202" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <span class="text-white font-bold text-xs truncate min-w-0 flex-1">Ozuna Antiguo</span>
+                <div onclick="openArtistFolder('Ozuna')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5">
+                    <img src="https://picsum.photos/100/100?random=202" class="w-10 h-10 rounded-l object-cover">
+                    <span class="text-white font-bold text-xs truncate">Ozuna Antiguo</span>
                 </div>
-                <div onclick="openArtistFolder('Bad Bunny')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5 min-w-0">
-                    <img src="https://picsum.photos/100/100?random=203" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <span class="text-white font-bold text-xs truncate min-w-0 flex-1">Bad Bunny</span>
+                <div onclick="openArtistFolder('Bad Bunny')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5">
+                    <img src="https://picsum.photos/100/100?random=203" class="w-10 h-10 rounded-l object-cover">
+                    <span class="text-white font-bold text-xs truncate">Bad Bunny</span>
                 </div>
-                <div onclick="openArtistFolder('Grupo Frontera')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5 min-w-0">
-                    <img src="https://picsum.photos/100/100?random=204" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <span class="text-white font-bold text-xs truncate min-w-0 flex-1">Grupo Frontera</span>
+                <div onclick="openArtistFolder('Grupo Frontera')" class="spotify-card flex items-center gap-2 cursor-pointer p-1.5">
+                    <img src="https://picsum.photos/100/100?random=204" class="w-10 h-10 rounded-l object-cover">
+                    <span class="text-white font-bold text-xs truncate">Grupo Frontera</span>
                 </div>
             </div>
 
-            <div class="w-full">
+            <div>
                 <div class="flex items-center justify-between mb-2 pt-1">
-                    <h2 class="text-sm font-bold text-white truncate" id="mainSectionTitle">Sigue reproduciendo</h2>
+                    <h2 class="text-sm font-bold text-white" id="mainSectionTitle">Sigue reproduciendo</h2>
                 </div>
-                <!-- LISTA RESPONSIVE (REEMPLAZA TABLE PARA QUE NUNCA SE DESBORDE EN CELULAR) -->
-                <div class="bg-[#121212] rounded-xl p-1.5 w-full overflow-hidden">
-                    <div id="allSongsList" class="divide-y divide-[#282828] w-full"></div>
+                <div class="bg-[#121212] rounded-xl p-2">
+                    <table class="w-full text-left border-collapse">
+                        <tbody id="allSongsTableBody" class="divide-y divide-[#282828] text-xs"></tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
         <!-- VISTA 2: BUSCAR -->
-        <div id="viewSearch" class="flex-1 flex flex-col space-y-3 overflow-y-auto overflow-x-hidden w-full hidden">
+        <div id="viewSearch" class="flex-1 flex flex-col space-y-3 overflow-y-auto hidden">
             <div class="flex items-center justify-between pt-1">
                 <h1 class="text-lg font-black text-white">Buscar</h1>
                 <i class="fa-solid fa-camera text-white text-base"></i>
             </div>
-            <div class="relative w-full">
+            <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-black text-xs"></i>
                 <input type="text" id="searchInput" oninput="handleSearchInput(this.value)" placeholder="¿Qué quieres escuchar?" class="w-full bg-white text-black pl-9 pr-3 py-2.5 rounded-lg text-xs font-semibold focus:outline-none">
             </div>
             
-            <div id="searchResultsContainer" class="space-y-1.5 pt-1 w-full"></div>
+            <div id="searchResultsContainer" class="space-y-1.5 pt-1"></div>
 
-            <div id="searchExploreSection" class="w-full">
+            <div id="searchExploreSection">
                 <div class="text-xs font-bold text-white pt-1 pb-2">Explorar todo</div>
-                <div class="grid grid-cols-2 gap-2.5 w-full">
+                <div class="grid grid-cols-2 gap-2.5">
                     <div onclick="explorarGenero('Reggaeton')" class="bg-pink-600 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
-                        Reggaeton
+                        Música
                         <img src="https://picsum.photos/80/80?random=301" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
                     <div onclick="explorarGenero('Cumbia')" class="bg-teal-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
                         Cumbia y Salsa
                         <img src="https://picsum.photos/80/80?random=302" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
-                    <div onclick="explorarGenero('Latin Pop')" class="bg-indigo-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
+                    <div onclick="explorarGenero('Pop Latino')" class="bg-indigo-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
                         Pop Latino
                         <img src="https://picsum.photos/80/80?random=303" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
-                    <div onclick="explorarGenero('Trap Latino')" class="bg-purple-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
-                        Trap Latino
+                    <div onclick="explorarGenero('Rock en Español')" class="bg-purple-700 rounded-lg p-3 h-20 relative overflow-hidden font-bold text-white text-xs cursor-pointer shadow">
+                        Rock en Español
                         <img src="https://picsum.photos/80/80?random=304" class="absolute -bottom-2 -right-2 w-12 h-12 rounded shadow rotate-12 object-cover">
                     </div>
                 </div>
@@ -298,18 +285,18 @@
         </div>
 
         <!-- VISTA 3: TU BIBLIOTECA -->
-        <div id="viewLibrary" class="flex-1 flex flex-col space-y-3 overflow-y-auto overflow-x-hidden w-full hidden">
+        <div id="viewLibrary" class="flex-1 flex flex-col space-y-3 overflow-y-auto hidden">
             <div class="flex items-center justify-between pt-1">
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center font-bold text-white text-xs flex-shrink-0">AT</div>
-                    <h1 class="text-lg font-black text-white truncate">Tu biblioteca</h1>
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center font-bold text-white text-xs">AT</div>
+                    <h1 class="text-lg font-black text-white">Tu biblioteca</h1>
                 </div>
-                <div class="flex items-center gap-4 text-white text-base flex-shrink-0">
+                <div class="flex items-center gap-4 text-white text-base">
                     <i class="fa-solid fa-magnifying-glass cursor-pointer" onclick="switchTab('search')"></i>
                     <i class="fa-solid fa-plus cursor-pointer" onclick="alert('Crea una playlist nueva')"></i>
                 </div>
             </div>
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
                 <button class="spotify-chip active" onclick="filtrarBiblioteca('playlists', this)">Playlists</button>
                 <button class="spotify-chip" onclick="filtrarBiblioteca('podcasts', this)">Podcasts</button>
                 <button class="spotify-chip" onclick="filtrarBiblioteca('artistas', this)">Artistas</button>
@@ -318,33 +305,33 @@
                 <span><i class="fa-solid fa-arrow-down-up"></i> Recientes</span>
                 <i class="fa-solid fa-table-cells text-white"></i>
             </div>
-            <div id="libraryContentList" class="space-y-2.5 w-full">
+            <div id="libraryContentList" class="space-y-2.5">
                 <div class="flex items-center gap-3 cursor-pointer" onclick="mostrarLikedSongs()">
-                    <div class="w-12 h-12 rounded bg-gradient-to-br from-indigo-600 to-purple-400 flex items-center justify-center text-white flex-shrink-0"><i class="fa-solid fa-heart"></i></div>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-white font-bold text-xs truncate">Tus me gusta</div>
-                        <div class="text-[10px] text-slate-400 truncate"><i class="fa-solid fa-thumbtack text-[#1ed760]"></i> Playlist • Andreotabuadaa</div>
+                    <div class="w-12 h-12 rounded bg-gradient-to-br from-indigo-600 to-purple-400 flex items-center justify-center text-white"><i class="fa-solid fa-heart"></i></div>
+                    <div>
+                        <div class="text-white font-bold text-xs">Tus me gusta</div>
+                        <div class="text-[10px] text-slate-400"><i class="fa-solid fa-thumbtack text-[#1ed760]"></i> Playlist • Andreotabuadaa</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 cursor-pointer" onclick="alert('Tus episodios guardados')">
-                    <div class="w-12 h-12 rounded bg-emerald-600 flex items-center justify-center text-white flex-shrink-0"><i class="fa-solid fa-bookmark"></i></div>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-white font-bold text-xs truncate">Tus episodios</div>
-                        <div class="text-[10px] text-slate-400 truncate"><i class="fa-solid fa-thumbtack text-[#1ed760]"></i> Episodios guardados</div>
+                    <div class="w-12 h-12 rounded bg-emerald-600 flex items-center justify-center text-white"><i class="fa-solid fa-bookmark"></i></div>
+                    <div>
+                        <div class="text-white font-bold text-xs">Tus episodios</div>
+                        <div class="text-[10px] text-slate-400"><i class="fa-solid fa-thumbtack text-[#1ed760]"></i> Episodios guardados</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Paulo Londra')">
-                    <img src="https://picsum.photos/100/100?random=201" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div class="text-white font-bold text-xs truncate">Paulo Londra</div>
-                        <div class="text-[10px] text-slate-400 truncate">Artista</div>
+                    <img src="https://picsum.photos/100/100?random=201" class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <div class="text-white font-bold text-xs">Paulo Londra</div>
+                        <div class="text-[10px] text-slate-400">Artista</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Ozuna')">
-                    <img src="https://picsum.photos/100/100?random=202" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div class="text-white font-bold text-xs truncate">Ozuna Antiguo</div>
-                        <div class="text-[10px] text-slate-400 truncate">Artista</div>
+                    <img src="https://picsum.photos/100/100?random=202" class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <div class="text-white font-bold text-xs">Ozuna Antiguo</div>
+                        <div class="text-[10px] text-slate-400">Artista</div>
                     </div>
                 </div>
             </div>
@@ -352,22 +339,35 @@
 
     </div>
 
-    <!-- MODAL PANTALLA COMPLETA DE REPRODUCCIÓN Y LETRAS -->
-    <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto w-full h-[100dvh]">
-        <div class="flex items-center justify-between pb-2 flex-shrink-0 gap-2">
-            <button onclick="toggleLyricsModal()" class="text-white text-lg flex-shrink-0"><i class="fa-solid fa-chevron-down"></i></button>
-            <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider truncate text-center flex-1">AT Music</span>
-            <div class="flex items-center gap-4 text-white text-base flex-shrink-0">
+    <!-- MINI REPRODUCTOR YOUTUBE (NECESARIO PARA AUDIO COMPLETO SIN BLOQUEOS) -->
+    <div id="ytMiniContainer" class="fixed bottom-32 right-2 z-30 bg-[#121212] border border-[#282828] rounded-xl shadow-2xl overflow-hidden transition-all" style="width: 210px; opacity: 0; pointer-events: none;">
+        <div class="flex items-center justify-between px-2 py-1 bg-[#181818] text-[10px] text-slate-300">
+            <span><i class="fa-brands fa-youtube text-rose-500 mr-1"></i>Video</span>
+            <button onclick="toggleMiniVideo()" id="btnToggleVideo" class="text-slate-400 hover:text-white px-1" title="Minimizar">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+        <div id="ytPlayerWrapper" style="width: 210px; height: 118px;">
+            <div id="ytPlayer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL PANTALLA COMPLETA A ANCHO COMPLETO -->
+    <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto">
+        <div class="flex items-center justify-between pb-2 flex-shrink-0">
+            <button onclick="toggleLyricsModal()" class="text-white text-lg"><i class="fa-solid fa-chevron-down"></i></button>
+            <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider truncate px-3">AT Music</span>
+            <div class="flex items-center gap-4 text-white text-base">
                 <i class="fa-brands fa-google cursor-pointer" onclick="buscarLetraGoogle()" title="Buscar letra en Google"></i>
                 <i class="fa-solid fa-microphone text-[#1ed760] cursor-pointer" onclick="toggleEditMode()" title="Editar o pegar letra"></i>
                 <i class="fa-solid fa-ellipsis-vertical cursor-pointer"></i>
             </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto relative py-6 px-2 text-left select-none flex flex-col justify-start">
-            <div id="lyricsViewPanel" class="space-y-4 w-full max-w-2xl mx-auto">
-                <div id="karaokeContainer" class="space-y-4">
-                    <div class="text-slate-300 text-sm py-10 text-center">Reproduce una canción para ver la letra sincronizada aquí. O usa el botón de micrófono para pegarla.</div>
+        <div class="flex-1 overflow-y-auto relative py-10 px-4 text-left select-none flex flex-col justify-start">
+            <div id="lyricsViewPanel" class="space-y-6 w-full max-w-2xl mx-auto">
+                <div id="karaokeContainer" class="space-y-6">
+                    <div class="text-slate-400 text-sm py-10">Reproduce una canción para ver la letra sincronizada aquí. O usa el botón de micrófono para pegarla.</div>
                 </div>
             </div>
 
@@ -382,27 +382,27 @@
         </div>
 
         <div class="flex-shrink-0 pt-2 border-t border-white/10 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5 overflow-hidden">
                     <img id="modalSongCover" src="https://picsum.photos/100/100?random=1" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <div class="min-w-0 flex-1 overflow-hidden">
+                    <div class="overflow-hidden">
                         <h3 id="modalSongTitle" class="text-white font-bold text-xs truncate">Canción</h3>
                         <p id="modalSongArtist" class="text-slate-300 text-[10px] truncate">Artista</p>
                     </div>
                 </div>
-                <button onclick="toggleLikeCurrentSong()" id="modalLikeBtn" class="text-white text-base px-2 flex-shrink-0"><i class="fa-solid fa-circle-plus"></i></button>
+                <button onclick="toggleLikeCurrentSong()" id="modalLikeBtn" class="text-white text-base px-2"><i class="fa-solid fa-circle-plus"></i></button>
             </div>
 
             <div class="flex items-center gap-2 text-[10px] text-slate-300">
-                <span id="modalCurrentTime" class="w-8 text-left">0:00</span>
+                <span id="modalCurrentTime">0:00</span>
                 <input type="range" id="modalProgressBar" value="0" min="0" max="100" class="w-full h-1 cursor-pointer" oninput="seekAudio(this.value)">
-                <span id="modalTotalDuration" class="w-8 text-right">0:00</span>
+                <span id="modalTotalDuration">0:00</span>
             </div>
 
             <div class="flex items-center justify-around text-white text-sm py-1">
                 <button onclick="toggleShuffle()" id="modalShuffleBtn" class="text-slate-300"><i class="fa-solid fa-shuffle text-xs"></i></button>
                 <button onclick="prevSong()" class="hover:text-[#1ed760]"><i class="fa-solid fa-backward-step"></i></button>
-                <button onclick="togglePlay()" id="modalPlayPauseBtn" class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center text-sm shadow"><i class="fa-solid fa-play"></i></button>
+                <button onclick="togglePlay()" id="modalPlayPauseBtn" class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center text-xs shadow"><i class="fa-solid fa-play"></i></button>
                 <button onclick="nextSong()" class="hover:text-[#1ed760]"><i class="fa-solid fa-forward-step"></i></button>
                 <button onclick="toggleRepeat()" id="modalRepeatBtn" class="text-slate-300"><i class="fa-solid fa-repeat text-xs"></i></button>
             </div>
@@ -410,55 +410,56 @@
     </div>
 
     <!-- BARRA DE NAVEGACIÓN INFERIOR Y REPRODUCTOR COMPACTO -->
-    <footer class="fixed bottom-0 left-0 right-0 w-full bg-[#121212] border-t border-[#282828] z-40 flex flex-col">
+    <footer class="fixed bottom-0 left-0 w-full bg-[#121212] border-t border-[#282828] z-40 flex flex-col">
         
-        <div class="px-2.5 pt-2 pb-1.5 bg-[#421414] mx-2 mt-1.5 rounded-xl shadow-lg flex items-center justify-between gap-2 border border-[#5c1c1c] cursor-pointer overflow-hidden" onclick="toggleLyricsModal()">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
+        <div class="px-2 pt-2 pb-1.5 bg-[#421414] mx-2 mt-1.5 rounded-xl shadow-lg flex items-center justify-between border border-[#5c1c1c] cursor-pointer" onclick="toggleLyricsModal()">
+            <div class="flex items-center gap-2.5 overflow-hidden flex-1">
                 <img id="playerCover" src="https://picsum.photos/100/100?random=11" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                <div class="min-w-0 flex-1 overflow-hidden">
+                <div class="overflow-hidden">
                     <div id="playerTitle" class="text-white font-bold text-xs truncate">Selecciona una canción</div>
                     <div id="playerArtist" class="text-slate-300 text-[10px] truncate">AT Music</div>
                 </div>
             </div>
 
-            <div class="flex items-center gap-3 text-white text-sm px-1 flex-shrink-0">
+            <div class="flex items-center gap-3 text-white text-sm px-2">
+                <button onclick="event.stopPropagation(); toggleMiniVideo();" class="text-white hover:text-[#1ed760] text-xs" title="Mostrar/Ocultar video"><i class="fa-brands fa-youtube"></i></button>
                 <button onclick="event.stopPropagation(); toggleLikeCurrentSong();" id="playerLikeBtn" class="text-white hover:text-[#1ed760]" title="Guardar"><i class="fa-solid fa-circle-plus text-base"></i></button>
-                <button onclick="event.stopPropagation(); togglePlay();" id="playPauseBtn" class="text-white text-lg w-6 text-center"><i class="fa-solid fa-play"></i></button>
+                <button onclick="event.stopPropagation(); togglePlay();" id="playPauseBtn" class="text-white text-lg"><i class="fa-solid fa-play"></i></button>
             </div>
         </div>
 
         <div class="flex justify-around items-center h-14 px-1 text-slate-400">
-            <button onclick="switchTab('home')" id="navHome" class="flex flex-col items-center gap-0.5 text-white flex-1">
+            <button onclick="switchTab('home')" id="navHome" class="flex flex-col items-center gap-0.5 text-white">
                 <i class="fa-solid fa-house text-base"></i>
                 <span class="text-[10px]">Inicio</span>
             </button>
-            <button onclick="switchTab('search')" id="navSearch" class="flex flex-col items-center gap-0.5 hover:text-white flex-1">
+            <button onclick="switchTab('search')" id="navSearch" class="flex flex-col items-center gap-0.5 hover:text-white">
                 <i class="fa-solid fa-magnifying-glass text-base"></i>
                 <span class="text-[10px]">Buscar</span>
             </button>
-            <button onclick="switchTab('library')" id="navLibrary" class="flex flex-col items-center gap-0.5 hover:text-white flex-1">
+            <button onclick="switchTab('library')" id="navLibrary" class="flex flex-col items-center gap-0.5 hover:text-white">
                 <i class="fa-solid fa-book-open text-base"></i>
                 <span class="text-[10px]">Tu biblioteca</span>
             </button>
-            <button onclick="pedirPasswordAdmin()" class="flex flex-col items-center gap-0.5 hover:text-white flex-1">
+            <button onclick="pedirPasswordAdmin()" class="flex flex-col items-center gap-0.5 hover:text-white">
                 <i class="fa-solid fa-crown text-base text-[#1ed760]"></i>
                 <span class="text-[10px]">Premium</span>
             </button>
-            <button onclick="toggleLyricsModal()" class="flex flex-col items-center gap-0.5 hover:text-white flex-1">
+            <button onclick="toggleLyricsModal()" class="flex flex-col items-center gap-0.5 hover:text-white">
                 <i class="fa-solid fa-microphone text-base"></i>
                 <span class="text-[10px]">Letras</span>
             </button>
         </div>
     </footer>
 
-    <!-- REPRODUCTOR NATIVO HTML5 (CANCIONES COMPLETAS, 0 ANUNCIOS) -->
-    <audio id="audioEngine" preload="auto"></audio>
-
     <!-- LIBRERÍAS DE FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // CLAVE DE YOUTUBE DATA API v3
+        const YOUTUBE_API_KEY = "AIzaSyB9aNitgCoPCzpnBGHCBSgEpIUym-1RuXA";
+
         const firebaseConfig = {
             apiKey: "AIzaSyDpIKwNwz_xstvLLFU038WpJHQ1M6qqUAc",
             authDomain: "at-music-d82cf.firebaseapp.com",
@@ -476,9 +477,13 @@
             console.log("Modo offline.");
         }
 
-        // Audius API (gratis, sin API Key, canciones completas y 0 anuncios)
-        const AUDIUS_APP = "AT_MUSIC";
-        let audiusHost = "https://api.audius.co";
+        // Estado del reproductor
+        let ytPlayer = null;
+        let ytReady = false;
+        let pendingVideoId = null;
+        let progressInterval = null;
+        let consecutiveErrors = 0;
+        let miniVideoMinimized = false;
 
         let homeSongs = [];
         let searchSongs = [];
@@ -489,102 +494,146 @@
         let selectedContextSong = null;
         let searchDebounceTimer = null;
         let latestSearchId = 0;
-        let consecutiveErrors = 0;
 
-        const audioEngine = document.getElementById('audioEngine');
-        audioEngine.volume = 1.0;
-
-        function formatTrack(item) {
-            const cover = (item.artwork && (item.artwork['480x480'] || item.artwork['150x150'] || item.artwork['1000x1000']))
-                || 'https://picsum.photos/300/300?random=' + encodeURIComponent(item.id);
-            return {
-                id: String(item.id),
-                title: item.title || 'Sin título',
-                artist: (item.user && item.user.name) ? item.user.name : 'Artista',
-                cover: cover,
-                duration: item.duration || 0,
-                src: `${audiusHost}/v1/tracks/${encodeURIComponent(item.id)}/stream?app_name=${AUDIUS_APP}`
-            };
+        function mostrarMiniVideo() {
+            const box = document.getElementById('ytMiniContainer');
+            box.style.opacity = '1';
+            box.style.pointerEvents = 'auto';
         }
 
-        async function audiusFetch(path) {
-            const hosts = [audiusHost, "https://discoveryprovider.audius.co"];
-            for (const host of hosts) {
-                try {
-                    const resp = await fetch(`${host}${path}`);
-                    if (!resp.ok) continue;
-                    const json = await resp.json();
-                    audiusHost = host;
-                    return json.data || [];
-                } catch (e) {
-                    console.log("Probando nodo alternativo Audius...");
-                }
+        function toggleMiniVideo() {
+            const wrapper = document.getElementById('ytPlayerWrapper');
+            const btn = document.getElementById('btnToggleVideo');
+            miniVideoMinimized = !miniVideoMinimized;
+            if (miniVideoMinimized) {
+                wrapper.style.height = '0px';
+                btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+            } else {
+                wrapper.style.height = '118px';
+                btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
             }
-            throw new Error("No se pudo conectar con Audius. Intenta de nuevo.");
         }
 
-        async function fetchSongsAudius(query, limit = 25) {
-            const raw = await audiusFetch(`/v1/tracks/search?query=${encodeURIComponent(query)}&limit=${limit}&app_name=${AUDIUS_APP}`);
-            return raw
-                .filter(item => item && item.id && item.is_streamable !== false)
-                .map(formatTrack);
+        // Inicialización segura del reproductor de YouTube
+        function initYouTubePlayer() {
+            if (ytPlayer) return;
+            const playerVars = {
+                autoplay: 1,
+                controls: 1,
+                playsinline: 1,
+                rel: 0,
+                modestbranding: 1
+            };
+            if (window.location.origin && window.location.origin.startsWith('http')) {
+                playerVars.origin = window.location.origin;
+            }
+
+            ytPlayer = new YT.Player('ytPlayer', {
+                height: '118',
+                width: '210',
+                playerVars: playerVars,
+                events: {
+                    onReady: () => {
+                        ytReady = true;
+                        ytPlayer.unMute();
+                        ytPlayer.setVolume(100);
+                        if (pendingVideoId) {
+                            ytPlayer.loadVideoById(pendingVideoId);
+                            pendingVideoId = null;
+                        }
+                    },
+                    onStateChange: (event) => {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            consecutiveErrors = 0;
+                            isPlaying = true;
+                            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+                            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+                            if (currentSongObject) {
+                                document.getElementById('playerArtist').innerText = currentSongObject.artist;
+                            }
+                            actualizarIndicadoresVisuales();
+                            iniciarActualizadorProgreso();
+                            renderKaraokeLines();
+                        } else if (event.data === YT.PlayerState.PAUSED) {
+                            isPlaying = false;
+                            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
+                            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
+                            actualizarIndicadoresVisuales();
+                            detenerActualizadorProgreso();
+                        } else if (event.data === YT.PlayerState.ENDED) {
+                            detenerActualizadorProgreso();
+                            if (isRepeat) {
+                                ytPlayer.seekTo(0, true);
+                                ytPlayer.playVideo();
+                            } else {
+                                nextSong();
+                            }
+                        }
+                    },
+                    onError: (e) => {
+                        console.log("Error de reproducción YouTube:", e.data);
+                        consecutiveErrors++;
+                        document.getElementById('playerArtist').innerText = "Video restringido, saltando...";
+                        if (activePlaylist.length > 1 && consecutiveErrors < 5) {
+                            setTimeout(() => nextSong(), 800);
+                        } else {
+                            document.getElementById('playerArtist').innerText = "Prueba con otra versión (ej. 'letra' o 'audio')";
+                        }
+                    }
+                }
+            });
+        }
+
+        // Definir callback ANTES de cargar el script de YouTube
+        window.onYouTubeIframeAPIReady = initYouTubePlayer;
+        (function cargarScriptYouTube() {
+            if (window.YT && window.YT.Player) {
+                initYouTubePlayer();
+                return;
+            }
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
+        })();
+
+        function decodeHTML(str) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = str || '';
+            return txt.value;
+        }
+
+        // Búsqueda en tiempo real de canciones completas en YouTube
+        async function fetchSongsYouTube(query, maxResults = 20) {
+            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=${maxResults}&q=${encodeURIComponent(query)}&key=${YOUTUBE_API_KEY}`;
+            const resp = await fetch(url);
+            const data = await resp.json();
+
+            if (data.error) {
+                throw new Error(data.error.message || "Error de YouTube API");
+            }
+
+            return (data.items || [])
+                .filter(item => item.id && item.id.videoId)
+                .map(item => ({
+                    id: item.id.videoId,
+                    videoId: item.id.videoId,
+                    title: decodeHTML(item.snippet.title),
+                    artist: decodeHTML(item.snippet.channelTitle),
+                    cover: (item.snippet.thumbnails.high || item.snippet.thumbnails.medium || item.snippet.thumbnails.default).url
+                }));
         }
 
         async function cargarInicioTodas() {
-            const listEl = document.getElementById('allSongsList');
-            listEl.innerHTML = `<div class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música sin anuncios...</div>`;
+            const tbody = document.getElementById('allSongsTableBody');
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música completa...</td></tr>`;
             try {
-                let tracks = await fetchSongsAudius('Reggaeton Bad Bunny Ozuna Paulo Londra', 25);
-                if (tracks.length === 0) {
-                    const trending = await audiusFetch(`/v1/tracks/trending?limit=25&app_name=${AUDIUS_APP}`);
-                    tracks = trending.filter(item => item && item.id && item.is_streamable !== false).map(formatTrack);
-                }
-                homeSongs = tracks;
-                renderSongsList('allSongsList', homeSongs);
+                homeSongs = await fetchSongsYouTube('Paulo Londra Ozuna Bad Bunny Grupo Frontera', 20);
+                renderSongsTable('allSongsTableBody', homeSongs);
             } catch (err) {
                 console.error(err);
-                listEl.innerHTML = `<div class="text-center text-rose-400 py-6 text-xs px-3">${err.message}</div>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">Error al cargar: ${err.message}</td></tr>`;
             }
         }
-
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible" && currentSongObject && isPlaying) {
-                if (audioEngine.paused) {
-                    audioEngine.play().catch(e => console.log("Reanudación automática:", e));
-                }
-            }
-        });
-
-        audioEngine.onplay = () => {
-            consecutiveErrors = 0;
-            isPlaying = true;
-            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
-            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
-            if (currentSongObject) {
-                document.getElementById('playerArtist').innerText = currentSongObject.artist;
-            }
-            actualizarIndicadoresVisuales();
-        };
-
-        audioEngine.onpause = () => {
-            isPlaying = false;
-            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
-            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
-            actualizarIndicadoresVisuales();
-        };
-
-        audioEngine.onloadedmetadata = () => {
-            renderKaraokeLines();
-        };
-
-        audioEngine.onerror = () => {
-            if (!currentSongObject) return;
-            consecutiveErrors++;
-            document.getElementById('playerArtist').innerText = "Pista no disponible, saltando...";
-            if (activePlaylist.length > 1 && consecutiveErrors < 4) {
-                setTimeout(() => nextSong(), 700);
-            }
-        };
 
         window.addEventListener('DOMContentLoaded', () => {
             cargarInicioTodas();
@@ -624,8 +673,8 @@
             if (tipo === 'playlists') {
                 container.innerHTML = `
                     <div class="flex items-center gap-3 cursor-pointer" onclick="mostrarLikedSongs()">
-                        <div class="w-12 h-12 rounded bg-gradient-to-br from-indigo-600 to-purple-400 flex items-center justify-center text-white flex-shrink-0"><i class="fa-solid fa-heart"></i></div>
-                        <div class="min-w-0 flex-1"><div class="text-white font-bold text-xs truncate">Tus me gusta</div><div class="text-[10px] text-slate-400 truncate">Playlist • Andreotabuadaa</div></div>
+                        <div class="w-12 h-12 rounded bg-gradient-to-br from-indigo-600 to-purple-400 flex items-center justify-center text-white"><i class="fa-solid fa-heart"></i></div>
+                        <div><div class="text-white font-bold text-xs">Tus me gusta</div><div class="text-[10px] text-slate-400">Playlist • Andreotabuadaa</div></div>
                     </div>
                 `;
             } else if (tipo === 'podcasts') {
@@ -633,27 +682,27 @@
             } else if (tipo === 'artistas') {
                 container.innerHTML = `
                     <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Paulo Londra')">
-                        <img src="https://picsum.photos/100/100?random=201" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
-                        <div class="min-w-0 flex-1"><div class="text-white font-bold text-xs truncate">Paulo Londra</div><div class="text-[10px] text-slate-400 truncate">Artista</div></div>
+                        <img src="https://picsum.photos/100/100?random=201" class="w-12 h-12 rounded-full object-cover">
+                        <div><div class="text-white font-bold text-xs">Paulo Londra</div><div class="text-[10px] text-slate-400">Artista</div></div>
                     </div>
                     <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Ozuna')">
-                        <img src="https://picsum.photos/100/100?random=202" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
-                        <div class="min-w-0 flex-1"><div class="text-white font-bold text-xs truncate">Ozuna Antiguo</div><div class="text-[10px] text-slate-400 truncate">Artista</div></div>
+                        <img src="https://picsum.photos/100/100?random=202" class="w-12 h-12 rounded-full object-cover">
+                        <div><div class="text-white font-bold text-xs">Ozuna Antiguo</div><div class="text-[10px] text-slate-400">Artista</div></div>
                     </div>
                     <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Bad Bunny')">
-                        <img src="https://picsum.photos/100/100?random=203" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
-                        <div class="min-w-0 flex-1"><div class="text-white font-bold text-xs truncate">Bad Bunny</div><div class="text-[10px] text-slate-400 truncate">Artista</div></div>
+                        <img src="https://picsum.photos/100/100?random=203" class="w-12 h-12 rounded-full object-cover">
+                        <div><div class="text-white font-bold text-xs">Bad Bunny</div><div class="text-[10px] text-slate-400">Artista</div></div>
                     </div>
                     <div class="flex items-center gap-3 cursor-pointer" onclick="openArtistFolder('Grupo Frontera')">
-                        <img src="https://picsum.photos/100/100?random=204" class="w-12 h-12 rounded-full object-cover flex-shrink-0">
-                        <div class="min-w-0 flex-1"><div class="text-white font-bold text-xs truncate">Grupo Frontera</div><div class="text-[10px] text-slate-400 truncate">Artista</div></div>
+                        <img src="https://picsum.photos/100/100?random=204" class="w-12 h-12 rounded-full object-cover">
+                        <div><div class="text-white font-bold text-xs">Grupo Frontera</div><div class="text-[10px] text-slate-400">Artista</div></div>
                     </div>
                 `;
             }
         }
 
         function obtenerLikedSongs() {
-            return JSON.parse(localStorage.getItem('at_liked_songs_audius') || '[]');
+            return JSON.parse(localStorage.getItem('at_liked_songs_yt') || '[]');
         }
 
         function toggleLikeSong(songObj) {
@@ -665,13 +714,13 @@
             } else {
                 liked.unshift({
                     id: songObj.id,
+                    videoId: songObj.videoId,
                     title: songObj.title,
                     artist: songObj.artist,
-                    cover: songObj.cover,
-                    src: songObj.src
+                    cover: songObj.cover
                 });
             }
-            localStorage.setItem('at_liked_songs_audius', JSON.stringify(liked));
+            localStorage.setItem('at_liked_songs_yt', JSON.stringify(liked));
             if (currentSongObject && currentSongObject.id === songObj.id) {
                 actualizarBotonMeGustaUI(songObj.id);
             }
@@ -695,7 +744,7 @@
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = "Tus me gusta";
             homeSongs = obtenerLikedSongs();
-            renderSongsList('allSongsList', homeSongs);
+            renderSongsTable('allSongsTableBody', homeSongs);
         }
 
         function toggleLyricsModal() {
@@ -732,14 +781,14 @@
         async function openArtistFolder(artistName) {
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = artistName;
-            const listEl = document.getElementById('allSongsList');
-            listEl.innerHTML = `<div class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</div>`;
+            const tbody = document.getElementById('allSongsTableBody');
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</td></tr>`;
             try {
-                homeSongs = await fetchSongsAudius(artistName, 25);
-                renderSongsList('allSongsList', homeSongs);
+                homeSongs = await fetchSongsYouTube(artistName, 20);
+                renderSongsTable('allSongsTableBody', homeSongs);
             } catch (err) {
                 console.error(err);
-                listEl.innerHTML = `<div class="text-center text-rose-400 py-6 text-xs">Error al cargar canciones.</div>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">Error al cargar canciones.</td></tr>`;
             }
         }
 
@@ -767,7 +816,7 @@
             const reqId = ++latestSearchId;
             searchDebounceTimer = setTimeout(async () => {
                 try {
-                    const results = await fetchSongsAudius(query, 25);
+                    const results = await fetchSongsYouTube(query, 20);
                     if (reqId !== latestSearchId) return;
 
                     searchSongs = results;
@@ -781,17 +830,17 @@
                     const snapshotList = [...searchSongs];
                     snapshotList.forEach((song, idx) => {
                         const row = document.createElement('div');
-                        row.className = "flex items-center justify-between gap-2.5 p-2.5 bg-[#181818] rounded-xl cursor-pointer hover:bg-[#282828] transition w-full overflow-hidden";
+                        row.className = "flex items-center justify-between p-2.5 bg-[#181818] rounded-xl cursor-pointer hover:bg-[#282828] transition";
                         row.onclick = () => playFromList(snapshotList, idx);
                         row.innerHTML = `
-                            <div class="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
+                            <div class="flex items-center gap-3 overflow-hidden">
                                 <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                                <div class="min-w-0 flex-1 overflow-hidden">
+                                <div class="overflow-hidden">
                                     <div class="text-white font-bold text-xs truncate"></div>
                                     <div class="text-[10px] text-slate-400 truncate"></div>
                                 </div>
                             </div>
-                            <i class="fa-solid fa-play text-[#1ed760] text-xs pr-2 flex-shrink-0"></i>
+                            <i class="fa-solid fa-play text-[#1ed760] text-xs pr-2"></i>
                         `;
                         row.querySelector('.text-white').textContent = song.title;
                         row.querySelector('.text-slate-400').textContent = song.artist;
@@ -800,17 +849,17 @@
                 } catch (err) {
                     if (reqId !== latestSearchId) return;
                     console.error(err);
-                    container.innerHTML = `<div class="text-rose-400 text-xs py-6 text-center">Error al buscar. Intenta de nuevo.</div>`;
+                    container.innerHTML = `<div class="text-rose-400 text-xs py-6 text-center">Error al buscar: ${err.message}</div>`;
                 }
-            }, 350);
+            }, 400);
         }
 
-        function renderSongsList(containerId, songsList) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            container.innerHTML = '';
+        function renderSongsTable(tableBodyId, songsList) {
+            const tbody = document.getElementById(tableBodyId);
+            if (!tbody) return;
+            tbody.innerHTML = '';
             if (songsList.length === 0) {
-                container.innerHTML = `<div class="text-center text-slate-400 py-6 text-xs">No hay canciones en esta lista.</div>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-6 text-xs">No hay canciones en esta lista.</td></tr>`;
                 return;
             }
             const snapshotList = [...songsList];
@@ -824,35 +873,38 @@
                     </div>
                 ` : `<i class="fa-solid fa-play text-slate-400 text-xs"></i>`;
 
-                const row = document.createElement('div');
-                row.id = `song-row-${song.id}`;
-                row.className = "flex items-center justify-between gap-2 py-2.5 px-1.5 hover:bg-[#282828] cursor-pointer transition w-full overflow-hidden rounded-lg";
+                const tr = document.createElement('tr');
+                tr.id = `song-row-${song.id}`;
+                tr.className = "hover:bg-[#282828] cursor-pointer transition";
 
-                const leftPart = document.createElement('div');
-                leftPart.className = "flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden";
-                leftPart.onclick = () => playFromList(snapshotList, idx);
-                leftPart.innerHTML = `
-                    <div class="w-5 flex justify-center flex-shrink-0 indicator-cell">${indicatorHTML}</div>
+                const tdMain = document.createElement('td');
+                tdMain.className = "py-2.5 px-2 flex items-center gap-3";
+                tdMain.onclick = () => playFromList(snapshotList, idx);
+                tdMain.innerHTML = `
+                    <div class="w-5 flex justify-center indicator-cell">${indicatorHTML}</div>
                     <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
-                    <div class="min-w-0 flex-1 overflow-hidden">
+                    <div class="overflow-hidden">
                         <div class="title-cell ${currentSongObject && currentSongObject.id === song.id ? 'text-[#1ed760]' : 'text-white'} font-bold text-xs truncate"></div>
                         <div class="artist-cell text-[10px] text-slate-400 truncate"></div>
                     </div>
                 `;
-                leftPart.querySelector('.title-cell').textContent = song.title;
-                leftPart.querySelector('.artist-cell').textContent = song.artist;
+                tdMain.querySelector('.title-cell').textContent = song.title;
+                tdMain.querySelector('.artist-cell').textContent = song.artist;
 
+                const tdMenu = document.createElement('td');
+                tdMenu.className = "text-right pr-2";
                 const btnMenu = document.createElement('button');
-                btnMenu.className = "text-slate-400 hover:text-white p-2 flex-shrink-0";
+                btnMenu.className = "text-slate-400 hover:text-white p-2";
                 btnMenu.innerHTML = '<i class="fa-solid fa-ellipsis-vertical text-xs"></i>';
                 btnMenu.onclick = (e) => {
                     e.stopPropagation();
                     abrirMenuOpciones(e, song);
                 };
+                tdMenu.appendChild(btnMenu);
 
-                row.appendChild(leftPart);
-                row.appendChild(btnMenu);
-                container.appendChild(row);
+                tr.appendChild(tdMain);
+                tr.appendChild(tdMenu);
+                tbody.appendChild(tr);
             });
         }
 
@@ -888,8 +940,8 @@
             selectedContextSong = songObj;
             const menu = document.getElementById('spotifyContextMenu');
             menu.style.display = 'block';
-            menu.style.left = Math.max(10, Math.min(e.clientX - 200, window.innerWidth - 250)) + 'px';
-            menu.style.top = Math.max(10, Math.min(e.clientY, window.innerHeight - 300)) + 'px';
+            menu.style.left = Math.min(e.clientX - 180, window.innerWidth - 250) + 'px';
+            menu.style.top = Math.min(e.clientY, window.innerHeight - 300) + 'px';
         }
 
         window.addEventListener('click', () => {
@@ -911,6 +963,8 @@
             currentTrackIndex = idx;
             currentSongObject = activePlaylist[idx];
 
+            mostrarMiniVideo();
+
             document.getElementById('modalProgressBar').value = 0;
             document.getElementById('modalCurrentTime').innerText = '0:00';
             document.getElementById('modalTotalDuration').innerText = '0:00';
@@ -924,11 +978,16 @@
             document.getElementById('modalTopTitle').innerText = currentSongObject.artist;
             document.getElementById('modalSongCover').src = currentSongObject.cover;
 
-            // Detiene la canción anterior y fuerza carga de la nueva
-            audioEngine.pause();
-            audioEngine.src = currentSongObject.src;
-            audioEngine.load();
-            audioEngine.play().catch(e => console.log("Error de reproducción:", e));
+            if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
+                ytPlayer.loadVideoById(currentSongObject.videoId);
+            } else {
+                pendingVideoId = currentSongObject.videoId;
+                if (window.YT && window.YT.Player && !ytPlayer) {
+                    initYouTubePlayer();
+                }
+            }
 
             actualizarBotonMeGustaUI(currentSongObject.id);
             renderKaraokeLines();
@@ -941,8 +1000,8 @@
                     album: "AT Music",
                     artwork: [{ src: currentSongObject.cover, sizes: '300x300', type: 'image/jpeg' }]
                 });
-                navigator.mediaSession.setActionHandler('play', () => { audioEngine.play(); });
-                navigator.mediaSession.setActionHandler('pause', () => { audioEngine.pause(); });
+                navigator.mediaSession.setActionHandler('play', () => { if (ytReady) ytPlayer.playVideo(); });
+                navigator.mediaSession.setActionHandler('pause', () => { if (ytReady) ytPlayer.pauseVideo(); });
                 navigator.mediaSession.setActionHandler('previoustrack', () => { prevSong(); });
                 navigator.mediaSession.setActionHandler('nexttrack', () => { nextSong(); });
             }
@@ -953,10 +1012,12 @@
                 if (homeSongs.length > 0) playFromList(homeSongs, 0);
                 return;
             }
+            if (!ytReady || !ytPlayer) return;
             if (isPlaying) {
-                audioEngine.pause();
+                ytPlayer.pauseVideo();
             } else {
-                audioEngine.play().catch(e => console.log(e));
+                ytPlayer.unMute();
+                ytPlayer.playVideo();
             }
         }
 
@@ -989,52 +1050,52 @@
             document.getElementById('modalRepeatBtn').style.color = color;
         }
 
-        audioEngine.addEventListener('ended', () => {
-            if (isRepeat) {
-                audioEngine.currentTime = 0;
-                audioEngine.play();
-            } else {
-                nextSong();
-            }
-        });
+        function iniciarActualizadorProgreso() {
+            detenerActualizadorProgreso();
+            progressInterval = setInterval(() => {
+                if (!ytReady || !ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+                const duration = ytPlayer.getDuration();
+                const currentTime = ytPlayer.getCurrentTime();
+                if (!duration || duration <= 0) return;
 
-        let lastUpdate = 0;
-        audioEngine.addEventListener('timeupdate', () => {
-            let now = Date.now();
-            if (now - lastUpdate < 250) return;
-            lastUpdate = now;
-
-            if (audioEngine.duration && !isNaN(audioEngine.duration)) {
-                let progress = (audioEngine.currentTime / audioEngine.duration) * 100;
+                const progress = (currentTime / duration) * 100;
                 document.getElementById('modalProgressBar').value = progress;
-                
-                let mins = Math.floor(audioEngine.currentTime / 60);
-                let secs = Math.floor(audioEngine.currentTime % 60);
-                document.getElementById('modalCurrentTime').innerText = `${mins}:${secs < 10 ? '0':''}${secs}`;
 
-                let totMins = Math.floor(audioEngine.duration / 60);
-                let totSecs = Math.floor(audioEngine.duration % 60);
-                document.getElementById('modalTotalDuration').innerText = `${totMins}:${totSecs < 10 ? '0':''}${totSecs}`;
+                const mins = Math.floor(currentTime / 60);
+                const secs = Math.floor(currentTime % 60);
+                document.getElementById('modalCurrentTime').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+                const totMins = Math.floor(duration / 60);
+                const totSecs = Math.floor(duration % 60);
+                document.getElementById('modalTotalDuration').innerText = `${totMins}:${totSecs < 10 ? '0' : ''}${totSecs}`;
 
                 if (currentSongObject && currentSongObject.computedLyrics) {
-                    let ct = audioEngine.currentTime;
                     let activeIdx = -1;
-                    currentSongObject.computedLyrics.forEach((l, i) => { if (ct >= l.time) activeIdx = i; });
+                    currentSongObject.computedLyrics.forEach((l, i) => { if (currentTime >= l.time) activeIdx = i; });
                     currentSongObject.computedLyrics.forEach((_, idx) => {
                         const el = document.getElementById(`lyric-line-${idx}`);
                         if (el) {
                             el.classList.remove('active', 'passed');
-                            if (idx === activeIdx) { el.classList.add('active'); }
-                            else if (idx < activeIdx) { el.classList.add('passed'); }
+                            if (idx === activeIdx) el.classList.add('active');
+                            else if (idx < activeIdx) el.classList.add('passed');
                         }
                     });
                 }
+            }, 400);
+        }
+
+        function detenerActualizadorProgreso() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
             }
-        });
+        }
 
         function seekAudio(val) {
-            if (audioEngine.duration && !isNaN(audioEngine.duration)) {
-                audioEngine.currentTime = (val / 100) * audioEngine.duration;
+            if (!ytReady || !ytPlayer) return;
+            const duration = ytPlayer.getDuration();
+            if (duration > 0) {
+                ytPlayer.seekTo((val / 100) * duration, true);
             }
         }
 
@@ -1089,7 +1150,7 @@
                 container.innerHTML = `<div class="text-slate-300 text-sm py-10 text-center">Haz clic arriba en el icono del micrófono 🎤 para pegar la letra de esta canción.</div>`;
                 return;
             }
-            const duracion = (audioEngine.duration && !isNaN(audioEngine.duration)) ? audioEngine.duration : (currentSongObject.duration || 210);
+            const duracion = (ytReady && ytPlayer && ytPlayer.getDuration() > 0) ? ytPlayer.getDuration() : 210;
             const paso = duracion / (customLines.length + 1);
             currentSongObject.computedLyrics = customLines.map((text, idx) => ({ time: (idx + 1) * paso, text }));
             currentSongObject.computedLyrics.forEach((line, idx) => {
@@ -1097,7 +1158,7 @@
                 div.id = `lyric-line-${idx}`;
                 div.className = "karaoke-line text-slate-300";
                 div.textContent = line.text;
-                div.onclick = () => { audioEngine.currentTime = line.time; };
+                div.onclick = () => { if (ytReady && ytPlayer) ytPlayer.seekTo(line.time, true); };
                 container.appendChild(div);
             });
         }
