@@ -440,7 +440,7 @@
     </footer>
 
     <!-- REPRODUCTOR YOUTUBE OCULTO (CANCIONES COMPLETAS) -->
-    <div style="position: fixed; top: -9999px; left: -9999px; width: 200px; height: 200px; opacity: 0; pointer-events: none;">
+    <div style="position: fixed; bottom: 0; right: 0; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; z-index: -1;">
         <div id="ytPlayer"></div>
     </div>
 
@@ -451,9 +451,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
     <script>
-        // ============================================================
-        // PEGA AQUÍ TU CLAVE GRATUITA DE YOUTUBE DATA API v3
-        // ============================================================
+        // CLAVE DE YOUTUBE DATA API v3
         const YOUTUBE_API_KEY = "AIzaSyB9aNitgCoPCzpnBGHCBSgEpIUym-1RuXA";
 
         const firebaseConfig = {
@@ -491,15 +489,20 @@
 
         // Inicialización oficial del reproductor de YouTube
         window.onYouTubeIframeAPIReady = function() {
+            const playerVars = {
+                autoplay: 1,
+                controls: 0,
+                playsinline: 1,
+                rel: 0
+            };
+            if (window.location.origin && window.location.origin.startsWith('http')) {
+                playerVars.origin = window.location.origin;
+            }
+
             ytPlayer = new YT.Player('ytPlayer', {
                 height: '200',
                 width: '200',
-                playerVars: {
-                    autoplay: 1,
-                    controls: 0,
-                    playsinline: 1,
-                    rel: 0
-                },
+                playerVars: playerVars,
                 events: {
                     onReady: () => {
                         ytReady = true;
@@ -547,15 +550,8 @@
             return txt.value;
         }
 
-        function apiKeyConfigurada() {
-            return YOUTUBE_API_KEY && YOUTUBE_API_KEY !== "PEGA_AQUI_TU_API_KEY_DE_YOUTUBE";
-        }
-
         // Búsqueda en tiempo real de canciones completas en YouTube
         async function fetchSongsYouTube(query, maxResults = 20) {
-            if (!apiKeyConfigurada()) {
-                throw new Error("FALTA_API_KEY");
-            }
             const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=${maxResults}&q=${encodeURIComponent(query)}&key=${YOUTUBE_API_KEY}`;
             const resp = await fetch(url);
             const data = await resp.json();
@@ -564,7 +560,7 @@
                 throw new Error(data.error.message || "Error de YouTube API");
             }
 
-            return (data.results || data.items || [])
+            return (data.items || [])
                 .filter(item => item.id && item.id.videoId)
                 .map(item => ({
                     id: item.id.videoId,
@@ -577,13 +573,6 @@
 
         async function cargarInicioTodas() {
             const tbody = document.getElementById('allSongsTableBody');
-            if (!apiKeyConfigurada()) {
-                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-amber-400 py-8 px-3 text-xs leading-relaxed">
-                    <i class="fa-solid fa-key text-base mb-2 block"></i>
-                    Pega tu <b>YOUTUBE_API_KEY</b> gratuita en el código para cargar y reproducir canciones completas en tiempo real.
-                </td></tr>`;
-                return;
-            }
             tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música completa...</td></tr>`;
             try {
                 homeSongs = await fetchSongsYouTube('Paulo Londra Ozuna Bad Bunny Grupo Frontera', 20);
@@ -741,10 +730,6 @@
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = artistName;
             const tbody = document.getElementById('allSongsTableBody');
-            if (!apiKeyConfigurada()) {
-                cargarInicioTodas();
-                return;
-            }
             tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</td></tr>`;
             try {
                 homeSongs = await fetchSongsYouTube(artistName, 20);
@@ -774,19 +759,13 @@
             }
 
             exploreSection.style.display = 'none';
-
-            if (!apiKeyConfigurada()) {
-                container.innerHTML = `<div class="text-amber-400 text-xs py-6 text-center px-3">Pega tu <b>YOUTUBE_API_KEY</b> en el código para buscar canciones completas.</div>`;
-                return;
-            }
-
             container.innerHTML = `<div class="text-slate-400 text-xs py-6 text-center"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando "${query}"...</div>`;
 
             const reqId = ++latestSearchId;
             searchDebounceTimer = setTimeout(async () => {
                 try {
                     const results = await fetchSongsYouTube(query, 20);
-                    if (reqId !== latestSearchId) return; // Ignora respuestas viejas
+                    if (reqId !== latestSearchId) return;
 
                     searchSongs = results;
                     container.innerHTML = '';
@@ -796,7 +775,6 @@
                         return;
                     }
 
-                    // Copia fija de esta búsqueda para que siempre reproduzca exactamente la canción tocada
                     const snapshotList = [...searchSongs];
                     snapshotList.forEach((song, idx) => {
                         const row = document.createElement('div');
@@ -933,7 +911,6 @@
             currentTrackIndex = idx;
             currentSongObject = activePlaylist[idx];
 
-            // Reinicia barra de progreso para la nueva canción
             document.getElementById('modalProgressBar').value = 0;
             document.getElementById('modalCurrentTime').innerText = '0:00';
             document.getElementById('modalTotalDuration').innerText = '0:00';
@@ -948,7 +925,6 @@
             document.getElementById('modalSongCover').src = currentSongObject.cover;
 
             if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-                ytPlayer.stopVideo();
                 ytPlayer.loadVideoById(currentSongObject.videoId);
             } else {
                 pendingVideoId = currentSongObject.videoId;
