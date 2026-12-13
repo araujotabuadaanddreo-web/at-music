@@ -343,7 +343,7 @@
     <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto">
         <div class="flex items-center justify-between pb-2 flex-shrink-0">
             <button onclick="toggleLyricsModal()" class="text-white text-lg"><i class="fa-solid fa-chevron-down"></i></button>
-            <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider">AT Music</span>
+            <span id="modalTopTitle" class="text-xs font-bold text-white tracking-wider truncate px-3">AT Music</span>
             <div class="flex items-center gap-4 text-white text-base">
                 <i class="fa-brands fa-google cursor-pointer" onclick="buscarLetraGoogle()" title="Buscar letra en Google"></i>
                 <i class="fa-solid fa-microphone text-[#1ed760] cursor-pointer" onclick="toggleEditMode()" title="Editar o pegar letra"></i>
@@ -370,11 +370,11 @@
 
         <div class="flex-shrink-0 pt-2 border-t border-white/10 space-y-2">
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <img id="modalSongCover" src="https://picsum.photos/100/100?random=1" class="w-10 h-10 rounded object-cover">
-                    <div>
-                        <h3 id="modalSongTitle" class="text-white font-bold text-xs">Canción</h3>
-                        <p id="modalSongArtist" class="text-slate-300 text-[10px]">Artista</p>
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                    <img id="modalSongCover" src="https://picsum.photos/100/100?random=1" class="w-10 h-10 rounded object-cover flex-shrink-0">
+                    <div class="overflow-hidden">
+                        <h3 id="modalSongTitle" class="text-white font-bold text-xs truncate">Canción</h3>
+                        <p id="modalSongArtist" class="text-slate-300 text-[10px] truncate">Artista</p>
                     </div>
                 </div>
                 <button onclick="toggleLikeCurrentSong()" id="modalLikeBtn" class="text-white text-base px-2"><i class="fa-solid fa-circle-plus"></i></button>
@@ -438,13 +438,24 @@
             </button>
         </div>
     </footer>
-    <audio id="audioEngine" preload="auto"></audio>
 
+    <!-- REPRODUCTOR YOUTUBE OCULTO (CANCIONES COMPLETAS) -->
+    <div style="position: fixed; top: -9999px; left: -9999px; width: 200px; height: 200px; opacity: 0; pointer-events: none;">
+        <div id="ytPlayer"></div>
+    </div>
+
+    <!-- YOUTUBE IFRAME API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
     <!-- LIBRERÍAS DE FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
     <script>
+        // ============================================================
+        // PEGA AQUÍ TU CLAVE GRATUITA DE YOUTUBE DATA API v3
+        // ============================================================
+        const YOUTUBE_API_KEY = "AIzaSyAPWNIQnfGMIel6T8Lagr_VfHaRwExIzPc";
+
         const firebaseConfig = {
             apiKey: "AIzaSyDpIKwNwz_xstvLLFU038WpJHQ1M6qqUAc",
             authDomain: "at-music-d82cf.firebaseapp.com",
@@ -462,7 +473,12 @@
             console.log("Modo offline.");
         }
 
-        // Estado dinámico sin canciones agregadas a mano
+        // Estado del reproductor
+        let ytPlayer = null;
+        let ytReady = false;
+        let pendingVideoId = null;
+        let progressInterval = null;
+
         let homeSongs = [];
         let searchSongs = [];
         let activePlaylist = [];
@@ -471,74 +487,112 @@
         let currentSongObject = null;
         let selectedContextSong = null;
         let searchDebounceTimer = null;
+        let latestSearchId = 0;
 
-        const audioEngine = document.getElementById('audioEngine');
-        audioEngine.volume = 1.0;
+        // Inicialización oficial del reproductor de YouTube
+        window.onYouTubeIframeAPIReady = function() {
+            ytPlayer = new YT.Player('ytPlayer', {
+                height: '200',
+                width: '200',
+                playerVars: {
+                    autoplay: 1,
+                    controls: 0,
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: () => {
+                        ytReady = true;
+                        ytPlayer.setVolume(100);
+                        if (pendingVideoId) {
+                            ytPlayer.loadVideoById(pendingVideoId);
+                            pendingVideoId = null;
+                        }
+                    },
+                    onStateChange: (event) => {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            isPlaying = true;
+                            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+                            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+                            actualizarIndicadoresVisuales();
+                            iniciarActualizadorProgreso();
+                            renderKaraokeLines();
+                        } else if (event.data === YT.PlayerState.PAUSED) {
+                            isPlaying = false;
+                            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
+                            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
+                            actualizarIndicadoresVisuales();
+                            detenerActualizadorProgreso();
+                        } else if (event.data === YT.PlayerState.ENDED) {
+                            detenerActualizadorProgreso();
+                            if (isRepeat) {
+                                ytPlayer.seekTo(0, true);
+                                ytPlayer.playVideo();
+                            } else {
+                                nextSong();
+                            }
+                        }
+                    },
+                    onError: (e) => {
+                        console.log("Video no disponible para embeber, pasando al siguiente...", e.data);
+                        if (activePlaylist.length > 1) nextSong();
+                    }
+                }
+            });
+        };
 
-        // Consulta en tiempo real a iTunes Search API
-        async function fetchSongsAPI(term, limit = 25) {
-            const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}`;
+        function decodeHTML(str) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = str || '';
+            return txt.value;
+        }
+
+        function apiKeyConfigurada() {
+            return YOUTUBE_API_KEY && YOUTUBE_API_KEY !== "PEGA_AQUI_TU_API_KEY_DE_YOUTUBE";
+        }
+
+        // Búsqueda en tiempo real de canciones completas en YouTube
+        async function fetchSongsYouTube(query, maxResults = 20) {
+            if (!apiKeyConfigurada()) {
+                throw new Error("FALTA_API_KEY");
+            }
+            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=${maxResults}&q=${encodeURIComponent(query)}&key=${YOUTUBE_API_KEY}`;
             const resp = await fetch(url);
             const data = await resp.json();
-            return (data.results || [])
-                .filter(item => item.previewUrl)
-                .map((item, idx) => ({
-                    id: String(item.trackId || `${term}_${idx}`),
-                    title: item.trackName || 'Sin título',
-                    artist: item.artistName || 'Artista desconocido',
-                    cover: (item.artworkUrl100 || 'https://picsum.photos/300/300').replace('100x100', '300x300'),
-                    src: item.previewUrl
+
+            if (data.error) {
+                throw new Error(data.error.message || "Error de YouTube API");
+            }
+
+            return (data.results || data.items || [])
+                .filter(item => item.id && item.id.videoId)
+                .map(item => ({
+                    id: item.id.videoId,
+                    videoId: item.id.videoId,
+                    title: decodeHTML(item.snippet.title),
+                    artist: decodeHTML(item.snippet.channelTitle),
+                    cover: (item.snippet.thumbnails.high || item.snippet.thumbnails.medium || item.snippet.thumbnails.default).url
                 }));
         }
 
         async function cargarInicioTodas() {
             const tbody = document.getElementById('allSongsTableBody');
-            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música en tiempo real...</td></tr>`;
+            if (!apiKeyConfigurada()) {
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-amber-400 py-8 px-3 text-xs leading-relaxed">
+                    <i class="fa-solid fa-key text-base mb-2 block"></i>
+                    Pega tu <b>YOUTUBE_API_KEY</b> gratuita en el código para cargar y reproducir canciones completas en tiempo real.
+                </td></tr>`;
+                return;
+            }
+            tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Cargando música completa...</td></tr>`;
             try {
-                const artistas = ['Paulo Londra', 'Ozuna', 'Bad Bunny', 'Grupo Frontera'];
-                const listas = await Promise.all(artistas.map(a => fetchSongsAPI(a, 8)));
-                const combinadas = [];
-                const vistos = new Set();
-
-                // Intercalar canciones de los artistas para variedad
-                for (let i = 0; i < 8; i++) {
-                    listas.forEach(lista => {
-                        if (lista[i] && !vistos.has(lista[i].id)) {
-                            vistos.add(lista[i].id);
-                            combinadas.push(lista[i]);
-                        }
-                    });
-                }
-
-                homeSongs = combinadas;
+                homeSongs = await fetchSongsYouTube('Paulo Londra Ozuna Bad Bunny Grupo Frontera', 20);
                 renderSongsTable('allSongsTableBody', homeSongs);
             } catch (err) {
                 console.error(err);
-                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">No se pudo cargar el catálogo. Revisa tu conexión a internet.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="text-center text-rose-400 py-6 text-xs">Error al cargar: ${err.message}</td></tr>`;
             }
         }
-
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible" && currentSongObject && isPlaying) {
-                if (audioEngine.paused) {
-                    audioEngine.play().catch(e => console.log("Reanudación automática:", e));
-                }
-            }
-        });
-
-        audioEngine.onplay = () => {
-            isPlaying = true;
-            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
-            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
-            actualizarIndicadoresVisuales();
-        };
-
-        audioEngine.onpause = () => {
-            isPlaying = false;
-            document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
-            document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-play"></i>';
-            actualizarIndicadoresVisuales();
-        };
 
         window.addEventListener('DOMContentLoaded', () => {
             cargarInicioTodas();
@@ -606,9 +660,8 @@
             }
         }
 
-        // Favoritos persistentes para cualquier canción en línea
         function obtenerLikedSongs() {
-            return JSON.parse(localStorage.getItem('at_liked_songs_v2') || '[]');
+            return JSON.parse(localStorage.getItem('at_liked_songs_yt') || '[]');
         }
 
         function toggleLikeSong(songObj) {
@@ -620,13 +673,13 @@
             } else {
                 liked.unshift({
                     id: songObj.id,
+                    videoId: songObj.videoId,
                     title: songObj.title,
                     artist: songObj.artist,
-                    cover: songObj.cover,
-                    src: songObj.src
+                    cover: songObj.cover
                 });
             }
-            localStorage.setItem('at_liked_songs_v2', JSON.stringify(liked));
+            localStorage.setItem('at_liked_songs_yt', JSON.stringify(liked));
             if (currentSongObject && currentSongObject.id === songObj.id) {
                 actualizarBotonMeGustaUI(songObj.id);
             }
@@ -688,9 +741,13 @@
             switchTab('home');
             document.getElementById('mainSectionTitle').innerText = artistName;
             const tbody = document.getElementById('allSongsTableBody');
+            if (!apiKeyConfigurada()) {
+                cargarInicioTodas();
+                return;
+            }
             tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-8 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando canciones de ${artistName}...</td></tr>`;
             try {
-                homeSongs = await fetchSongsAPI(artistName, 25);
+                homeSongs = await fetchSongsYouTube(artistName, 20);
                 renderSongsTable('allSongsTableBody', homeSongs);
             } catch (err) {
                 console.error(err);
@@ -717,11 +774,21 @@
             }
 
             exploreSection.style.display = 'none';
+
+            if (!apiKeyConfigurada()) {
+                container.innerHTML = `<div class="text-amber-400 text-xs py-6 text-center px-3">Pega tu <b>YOUTUBE_API_KEY</b> en el código para buscar canciones completas.</div>`;
+                return;
+            }
+
             container.innerHTML = `<div class="text-slate-400 text-xs py-6 text-center"><i class="fa-solid fa-spinner fa-spin mr-2 text-[#1ed760]"></i>Buscando "${query}"...</div>`;
 
+            const reqId = ++latestSearchId;
             searchDebounceTimer = setTimeout(async () => {
                 try {
-                    searchSongs = await fetchSongsAPI(query, 25);
+                    const results = await fetchSongsYouTube(query, 20);
+                    if (reqId !== latestSearchId) return; // Ignora respuestas viejas
+
+                    searchSongs = results;
                     container.innerHTML = '';
 
                     if (searchSongs.length === 0) {
@@ -729,10 +796,12 @@
                         return;
                     }
 
-                    searchSongs.forEach((song, idx) => {
+                    // Copia fija de esta búsqueda para que siempre reproduzca exactamente la canción tocada
+                    const snapshotList = [...searchSongs];
+                    snapshotList.forEach((song, idx) => {
                         const row = document.createElement('div');
                         row.className = "flex items-center justify-between p-2.5 bg-[#181818] rounded-xl cursor-pointer hover:bg-[#282828] transition";
-                        row.onclick = () => playFromList(searchSongs, idx);
+                        row.onclick = () => playFromList(snapshotList, idx);
                         row.innerHTML = `
                             <div class="flex items-center gap-3 overflow-hidden">
                                 <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
@@ -748,10 +817,11 @@
                         container.appendChild(row);
                     });
                 } catch (err) {
+                    if (reqId !== latestSearchId) return;
                     console.error(err);
-                    container.innerHTML = `<div class="text-rose-400 text-xs py-6 text-center">Error al buscar en tiempo real.</div>`;
+                    container.innerHTML = `<div class="text-rose-400 text-xs py-6 text-center">Error al buscar: ${err.message}</div>`;
                 }
-            }, 350);
+            }, 400);
         }
 
         function renderSongsTable(tableBodyId, songsList) {
@@ -762,7 +832,8 @@
                 tbody.innerHTML = `<tr><td colspan="2" class="text-center text-slate-400 py-6 text-xs">No hay canciones en esta lista.</td></tr>`;
                 return;
             }
-            songsList.forEach((song, idx) => {
+            const snapshotList = [...songsList];
+            snapshotList.forEach((song, idx) => {
                 const isCurrent = (currentSongObject && currentSongObject.id === song.id && isPlaying);
                 const indicatorHTML = isCurrent ? `
                     <div class="playing-icon">
@@ -778,7 +849,7 @@
 
                 const tdMain = document.createElement('td');
                 tdMain.className = "py-2.5 px-2 flex items-center gap-3";
-                tdMain.onclick = () => playFromList(homeSongs, idx);
+                tdMain.onclick = () => playFromList(snapshotList, idx);
                 tdMain.innerHTML = `
                     <div class="w-5 flex justify-center indicator-cell">${indicatorHTML}</div>
                     <img src="${song.cover}" class="w-10 h-10 rounded object-cover flex-shrink-0">
@@ -858,9 +929,14 @@
 
         function playFromList(list, idx) {
             if (!list || idx < 0 || idx >= list.length) return;
-            activePlaylist = list;
+            activePlaylist = [...list];
             currentTrackIndex = idx;
             currentSongObject = activePlaylist[idx];
+
+            // Reinicia barra de progreso para la nueva canción
+            document.getElementById('modalProgressBar').value = 0;
+            document.getElementById('modalCurrentTime').innerText = '0:00';
+            document.getElementById('modalTotalDuration').innerText = '0:00';
 
             document.getElementById('playerTitle').innerText = currentSongObject.title;
             document.getElementById('playerArtist').innerText = currentSongObject.artist;
@@ -871,8 +947,12 @@
             document.getElementById('modalTopTitle').innerText = currentSongObject.artist;
             document.getElementById('modalSongCover').src = currentSongObject.cover;
 
-            audioEngine.src = currentSongObject.src;
-            audioEngine.play().catch(e => console.log("Error de reproducción:", e));
+            if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+                ytPlayer.stopVideo();
+                ytPlayer.loadVideoById(currentSongObject.videoId);
+            } else {
+                pendingVideoId = currentSongObject.videoId;
+            }
 
             actualizarBotonMeGustaUI(currentSongObject.id);
             renderKaraokeLines();
@@ -885,9 +965,8 @@
                     album: "AT Music",
                     artwork: [{ src: currentSongObject.cover, sizes: '300x300', type: 'image/jpeg' }]
                 });
-
-                navigator.mediaSession.setActionHandler('play', () => { audioEngine.play(); });
-                navigator.mediaSession.setActionHandler('pause', () => { audioEngine.pause(); });
+                navigator.mediaSession.setActionHandler('play', () => { if (ytReady) ytPlayer.playVideo(); });
+                navigator.mediaSession.setActionHandler('pause', () => { if (ytReady) ytPlayer.pauseVideo(); });
                 navigator.mediaSession.setActionHandler('previoustrack', () => { prevSong(); });
                 navigator.mediaSession.setActionHandler('nexttrack', () => { nextSong(); });
             }
@@ -898,10 +977,11 @@
                 if (homeSongs.length > 0) playFromList(homeSongs, 0);
                 return;
             }
+            if (!ytReady || !ytPlayer) return;
             if (isPlaying) {
-                audioEngine.pause();
+                ytPlayer.pauseVideo();
             } else {
-                audioEngine.play();
+                ytPlayer.playVideo();
             }
         }
 
@@ -934,51 +1014,52 @@
             document.getElementById('modalRepeatBtn').style.color = color;
         }
 
-        audioEngine.addEventListener('ended', () => {
-            if (isRepeat) {
-                audioEngine.play();
-            } else {
-                nextSong();
-            }
-        });
+        function iniciarActualizadorProgreso() {
+            detenerActualizadorProgreso();
+            progressInterval = setInterval(() => {
+                if (!ytReady || !ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+                const duration = ytPlayer.getDuration();
+                const currentTime = ytPlayer.getCurrentTime();
+                if (!duration || duration <= 0) return;
 
-        let lastUpdate = 0;
-        audioEngine.addEventListener('timeupdate', () => {
-            let now = Date.now();
-            if (now - lastUpdate < 250) return;
-            lastUpdate = now;
-
-            if (audioEngine.duration) {
-                let progress = (audioEngine.currentTime / audioEngine.duration) * 100;
+                const progress = (currentTime / duration) * 100;
                 document.getElementById('modalProgressBar').value = progress;
-                
-                let mins = Math.floor(audioEngine.currentTime / 60);
-                let secs = Math.floor(audioEngine.currentTime % 60);
-                document.getElementById('modalCurrentTime').innerText = `${mins}:${secs < 10 ? '0':''}${secs}`;
 
-                let totMins = Math.floor(audioEngine.duration / 60);
-                let totSecs = Math.floor(audioEngine.duration % 60);
-                document.getElementById('modalTotalDuration').innerText = `${totMins}:${totSecs < 10 ? '0':''}${totSecs}`;
+                const mins = Math.floor(currentTime / 60);
+                const secs = Math.floor(currentTime % 60);
+                document.getElementById('modalCurrentTime').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+                const totMins = Math.floor(duration / 60);
+                const totSecs = Math.floor(duration % 60);
+                document.getElementById('modalTotalDuration').innerText = `${totMins}:${totSecs < 10 ? '0' : ''}${totSecs}`;
 
                 if (currentSongObject && currentSongObject.computedLyrics) {
-                    let ct = audioEngine.currentTime;
                     let activeIdx = -1;
-                    currentSongObject.computedLyrics.forEach((l, i) => { if (ct >= l.time) activeIdx = i; });
+                    currentSongObject.computedLyrics.forEach((l, i) => { if (currentTime >= l.time) activeIdx = i; });
                     currentSongObject.computedLyrics.forEach((_, idx) => {
                         const el = document.getElementById(`lyric-line-${idx}`);
                         if (el) {
                             el.classList.remove('active', 'passed');
-                            if (idx === activeIdx) { el.classList.add('active'); }
-                            else if (idx < activeIdx) { el.classList.add('passed'); }
+                            if (idx === activeIdx) el.classList.add('active');
+                            else if (idx < activeIdx) el.classList.add('passed');
                         }
                     });
                 }
+            }, 400);
+        }
+
+        function detenerActualizadorProgreso() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
             }
-        });
+        }
 
         function seekAudio(val) {
-            if (audioEngine.duration) {
-                audioEngine.currentTime = (val / 100) * audioEngine.duration;
+            if (!ytReady || !ytPlayer) return;
+            const duration = ytPlayer.getDuration();
+            if (duration > 0) {
+                ytPlayer.seekTo((val / 100) * duration, true);
             }
         }
 
@@ -1033,7 +1114,7 @@
                 container.innerHTML = `<div class="text-slate-300 text-sm py-10 text-center">Haz clic arriba en el icono del micrófono 🎤 para pegar la letra de esta canción.</div>`;
                 return;
             }
-            const duracion = audioEngine.duration || 30;
+            const duracion = (ytReady && ytPlayer && ytPlayer.getDuration() > 0) ? ytPlayer.getDuration() : 210;
             const paso = duracion / (customLines.length + 1);
             currentSongObject.computedLyrics = customLines.map((text, idx) => ({ time: (idx + 1) * paso, text }));
             currentSongObject.computedLyrics.forEach((line, idx) => {
@@ -1041,7 +1122,7 @@
                 div.id = `lyric-line-${idx}`;
                 div.className = "karaoke-line text-slate-300";
                 div.textContent = line.text;
-                div.onclick = () => { audioEngine.currentTime = line.time; };
+                div.onclick = () => { if (ytReady && ytPlayer) ytPlayer.seekTo(line.time, true); };
                 container.appendChild(div);
             });
         }
