@@ -339,6 +339,19 @@
 
     </div>
 
+    <!-- MINI REPRODUCTOR YOUTUBE (NECESARIO PARA AUDIO COMPLETO SIN BLOQUEOS) -->
+    <div id="ytMiniContainer" class="fixed bottom-32 right-2 z-30 bg-[#121212] border border-[#282828] rounded-xl shadow-2xl overflow-hidden transition-all" style="width: 210px; opacity: 0; pointer-events: none;">
+        <div class="flex items-center justify-between px-2 py-1 bg-[#181818] text-[10px] text-slate-300">
+            <span><i class="fa-brands fa-youtube text-rose-500 mr-1"></i>Video</span>
+            <button onclick="toggleMiniVideo()" id="btnToggleVideo" class="text-slate-400 hover:text-white px-1" title="Minimizar">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+        <div id="ytPlayerWrapper" style="width: 210px; height: 118px;">
+            <div id="ytPlayer"></div>
+        </div>
+    </div>
+
     <!-- MODAL PANTALLA COMPLETA A ANCHO COMPLETO -->
     <div id="lyricsModal" style="display: none;" class="fixed inset-0 bg-[#243328] z-50 flex flex-col p-4 overflow-y-auto">
         <div class="flex items-center justify-between pb-2 flex-shrink-0">
@@ -409,7 +422,7 @@
             </div>
 
             <div class="flex items-center gap-3 text-white text-sm px-2">
-                <i class="fa-solid fa-laptop text-white text-xs" title="Dispositivos"></i>
+                <button onclick="event.stopPropagation(); toggleMiniVideo();" class="text-white hover:text-[#1ed760] text-xs" title="Mostrar/Ocultar video"><i class="fa-brands fa-youtube"></i></button>
                 <button onclick="event.stopPropagation(); toggleLikeCurrentSong();" id="playerLikeBtn" class="text-white hover:text-[#1ed760]" title="Guardar"><i class="fa-solid fa-circle-plus text-base"></i></button>
                 <button onclick="event.stopPropagation(); togglePlay();" id="playPauseBtn" class="text-white text-lg"><i class="fa-solid fa-play"></i></button>
             </div>
@@ -439,13 +452,6 @@
         </div>
     </footer>
 
-    <!-- REPRODUCTOR YOUTUBE OCULTO (CANCIONES COMPLETAS) -->
-    <div style="position: fixed; bottom: 0; right: 0; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; z-index: -1;">
-        <div id="ytPlayer"></div>
-    </div>
-
-    <!-- YOUTUBE IFRAME API -->
-    <script src="https://www.youtube.com/iframe_api"></script>
     <!-- LIBRERÍAS DE FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -476,6 +482,8 @@
         let ytReady = false;
         let pendingVideoId = null;
         let progressInterval = null;
+        let consecutiveErrors = 0;
+        let miniVideoMinimized = false;
 
         let homeSongs = [];
         let searchSongs = [];
@@ -487,25 +495,47 @@
         let searchDebounceTimer = null;
         let latestSearchId = 0;
 
-        // Inicialización oficial del reproductor de YouTube
-        window.onYouTubeIframeAPIReady = function() {
+        function mostrarMiniVideo() {
+            const box = document.getElementById('ytMiniContainer');
+            box.style.opacity = '1';
+            box.style.pointerEvents = 'auto';
+        }
+
+        function toggleMiniVideo() {
+            const wrapper = document.getElementById('ytPlayerWrapper');
+            const btn = document.getElementById('btnToggleVideo');
+            miniVideoMinimized = !miniVideoMinimized;
+            if (miniVideoMinimized) {
+                wrapper.style.height = '0px';
+                btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+            } else {
+                wrapper.style.height = '118px';
+                btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+            }
+        }
+
+        // Inicialización segura del reproductor de YouTube
+        function initYouTubePlayer() {
+            if (ytPlayer) return;
             const playerVars = {
                 autoplay: 1,
-                controls: 0,
+                controls: 1,
                 playsinline: 1,
-                rel: 0
+                rel: 0,
+                modestbranding: 1
             };
             if (window.location.origin && window.location.origin.startsWith('http')) {
                 playerVars.origin = window.location.origin;
             }
 
             ytPlayer = new YT.Player('ytPlayer', {
-                height: '200',
-                width: '200',
+                height: '118',
+                width: '210',
                 playerVars: playerVars,
                 events: {
                     onReady: () => {
                         ytReady = true;
+                        ytPlayer.unMute();
                         ytPlayer.setVolume(100);
                         if (pendingVideoId) {
                             ytPlayer.loadVideoById(pendingVideoId);
@@ -514,9 +544,13 @@
                     },
                     onStateChange: (event) => {
                         if (event.data === YT.PlayerState.PLAYING) {
+                            consecutiveErrors = 0;
                             isPlaying = true;
                             document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
                             document.getElementById('modalPlayPauseBtn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+                            if (currentSongObject) {
+                                document.getElementById('playerArtist').innerText = currentSongObject.artist;
+                            }
                             actualizarIndicadoresVisuales();
                             iniciarActualizadorProgreso();
                             renderKaraokeLines();
@@ -537,12 +571,30 @@
                         }
                     },
                     onError: (e) => {
-                        console.log("Video no disponible para embeber, pasando al siguiente...", e.data);
-                        if (activePlaylist.length > 1) nextSong();
+                        console.log("Error de reproducción YouTube:", e.data);
+                        consecutiveErrors++;
+                        document.getElementById('playerArtist').innerText = "Video restringido, saltando...";
+                        if (activePlaylist.length > 1 && consecutiveErrors < 5) {
+                            setTimeout(() => nextSong(), 800);
+                        } else {
+                            document.getElementById('playerArtist').innerText = "Prueba con otra versión (ej. 'letra' o 'audio')";
+                        }
                     }
                 }
             });
-        };
+        }
+
+        // Definir callback ANTES de cargar el script de YouTube
+        window.onYouTubeIframeAPIReady = initYouTubePlayer;
+        (function cargarScriptYouTube() {
+            if (window.YT && window.YT.Player) {
+                initYouTubePlayer();
+                return;
+            }
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
+        })();
 
         function decodeHTML(str) {
             const txt = document.createElement('textarea');
@@ -911,12 +963,14 @@
             currentTrackIndex = idx;
             currentSongObject = activePlaylist[idx];
 
+            mostrarMiniVideo();
+
             document.getElementById('modalProgressBar').value = 0;
             document.getElementById('modalCurrentTime').innerText = '0:00';
             document.getElementById('modalTotalDuration').innerText = '0:00';
 
             document.getElementById('playerTitle').innerText = currentSongObject.title;
-            document.getElementById('playerArtist').innerText = currentSongObject.artist;
+            document.getElementById('playerArtist').innerText = "Cargando audio...";
             document.getElementById('playerCover').src = currentSongObject.cover;
             
             document.getElementById('modalSongTitle').innerText = currentSongObject.title;
@@ -925,9 +979,14 @@
             document.getElementById('modalSongCover').src = currentSongObject.cover;
 
             if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
                 ytPlayer.loadVideoById(currentSongObject.videoId);
             } else {
                 pendingVideoId = currentSongObject.videoId;
+                if (window.YT && window.YT.Player && !ytPlayer) {
+                    initYouTubePlayer();
+                }
             }
 
             actualizarBotonMeGustaUI(currentSongObject.id);
@@ -957,6 +1016,7 @@
             if (isPlaying) {
                 ytPlayer.pauseVideo();
             } else {
+                ytPlayer.unMute();
                 ytPlayer.playVideo();
             }
         }
